@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>主理人议事厅 · 决策练习</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main><a style="font:14px system-ui;color:#405649;text-decoration:none;display:block;margin-bottom:28px" href="../../detail/council/index.html">← 返回项目介绍</a>
+      <p class="eyebrow">PERSONAL GOVERNANCE · V1</p>
+      <h1>主理人议事厅</h1>
+      <p class="intro">把一件真实的烦心事，变成你能负责的下一步。</p>
+
+      <section class="composer" aria-labelledby="case-title">
+        <div class="section-heading">
+          <h2 id="case-title">现在要处理什么？</h2>
+          <span>本地规则 · 输入只在本页处理</span>
+        </div>
+        <textarea id="caseInput" maxlength="800" placeholder="例如：领导让我负责项目，但关键数据和预算审批都在别人手里，结果却算我的。"></textarea>
+        <div class="actions">
+          <button id="analyzeButton" type="button">开始议事</button>
+          <button id="exampleButton" class="quiet" type="button">填入示例</button>
+        </div>
+      </section>
+
+      <section id="board" class="board hidden" aria-live="polite">
+        <div class="board-heading">
+          <div>
+            <p class="eyebrow">CASE CARD</p>
+            <h2>案情卡</h2>
+          </div>
+          <span id="flowBadge" class="badge"></span>
+        </div>
+        <div class="grid">
+          <article><h3>我听到的事实</h3><p id="facts"></p></article>
+          <article><h3>先守住什么</h3><p id="boundary"></p></article>
+          <article><h3>还需要确认</h3><p id="unknown"></p></article>
+          <article><h3>最小下一步</h3><p id="next"></p></article>
+        </div>
+        <article class="council">
+          <h3>议事席</h3>
+          <div id="council"></div>
+        </article>
+        <div class="choice">
+          <label for="choice">由你决定：你愿意先试哪一步？</label>
+          <select id="choice">
+            <option value="">先不选，继续补充事实</option>
+            <option value="A">A. 先确认权限、优先级或规则</option>
+            <option value="B">B. 提出明确请求或边界</option>
+            <option value="C">C. 先做一次小范围、可复盘的尝试</option>
+          </select>
+          <p id="choiceNote" class="choice-note"></p>
+        </div>
+      </section>
+
+      <footer>这不是医疗、法律、投资或紧急救援服务。遇到即时危险，请优先联系当地紧急服务和可信任的人。</footer>
+    </main>
+    <script defer src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14141f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>浮生新戏 · 不存在的夜车</title>
+<link rel="stylesheet" href="night.css">
+</head>
+<body>
+<header><a href="../../index.html">← 作品集</a><strong>浮生新戏</strong><a href="concept.html">最初的构想 ↗</a></header>
+<main>
+<section class="poster">
+  <div class="topline"><span>FUSHENG NEW PLAY</span><span>VOL. 01</span></div>
+  <h1>不存在的<br><em>夜车</em></h1>
+  <svg viewBox="0 0 560 585" role="img" aria-label="一列暖黄色灯光的夜车在山间驶向月亮">
+    <defs>
+      <linearGradient id="moon" x1="0" y1="0" x2="0.4" y2="1"><stop stop-color="#ffe1ab"/><stop offset="1" stop-color="#de6146"/></linearGradient>
+      <radialGradient id="aura"><stop stop-color="#ec784f" stop-opacity=".55"/><stop offset="1" stop-color="#d56646" stop-opacity="0"/></radialGradient>
+      <linearGradient id="train" x2=".2" y2="1"><stop stop-color="#bb5441"/><stop offset="1" stop-color="#421e31"/></linearGradient>
+      <pattern id="windows" width="29" height="69" patternUnits="userSpaceOnUse"><rect width="19" height="30" x="4" y="7" rx="3" fill="#efb467"/><path d="M5 10H22" stroke="#fff0b7" stroke-width="3"/></pattern>
+      <pattern id="stars" width="114" height="131" patternUnits="userSpaceOnUse"><g fill="#ffe4ac"><circle cx="9" cy="13" r=".7"/><circle cx="75" cy="62" r="1.2"/><circle cx="29" cy="105" r="1"/><circle cx="94" cy="97" r=".6"/></g></pattern>
+    </defs>
+    <rect width="560" height="400" fill="url(#stars)"/>
+    <circle cx="402" cy="206" r="234" fill="url(#aura)"/>
+    <g stroke="#ecbc84" stroke-width=".9" opacity=".38" fill="none"><circle cx="402" cy="206" r="183"/><circle cx="402" cy="206" r="149"/><path d="M20 341L560 73"/></g>
+    <circle cx="402" cy="206" r="116" fill="url(#moon)"/>
+    <g fill="#ffeab5"><path d="M245 170l3 14 14 3-14 3-3 14-3-14-14-3 14-3z"/><circle cx="464" cy="70" r="3.4"/><circle cx="338" cy="34" r="3"/></g>
+    <path d="M0 346L116 291 160 310 241 260 275 271 362 226 384 239 428 208 476 233 540 199 560 208V580H0" fill="#94494a"/>
+    <path d="M0 296L75 257 218 331 285 307 361 266 410 276 506 229 560 255V585H0" fill="#573347"/>
+    <path d="M0 344L130 321 251 383 347 317 416 342 514 280 560 300V585H0" fill="#2c2238"/>
+    <g transform="translate(0 304) rotate(10)"><path fill="#130f21" d="M-8 52L391 52Q420 52 432 99L-5 109Z"/>
+    <path d="M-8 35H388Q408 35 411 56L416 88Q417 108 395 110H-8" fill="url(#train)"/>
+    <path fill="#1c1827" d="M-8 39V29H390Q415 29 417 58L421 100H403L395 48Q393 39 372 39Z"/>
+    <rect x="-5" y="45" width="359" height="54" fill="#251931"/>
+    <rect x="-4" y="49" width="352" height="42" fill="url(#windows)" transform="translate(0 -21)"/>
+    <rect x="365" y="52" width="29" height="29" rx="5" fill="#ffd487"/><path d="M-4 94H398" stroke="#fbb86b" stroke-width="3"/>
+    <circle cx="414" cy="85" r="8" fill="#ffedba"/></g>
+    <path d="M0 414L416 493 560 480V585H0" fill="#141321"/>
+    <path d="M0 414Q318 481 560 494" fill="none" stroke="#f6b17b" stroke-width="3"/>
+    <path d="M390 461L560 412V480Z" fill="#ffcc7a" opacity=".21"/>
+    <circle cx="392" cy="461" r="55" fill="url(#aura)"/>
+  </svg>
+  <div class="line"><b>23:57</b><span>···········</span> 今夜 <i>→</i> 未知站</div>
+</section>
+<section id="panel">
+  <div id="lobby">
+    <small>一场围坐就能开演的故事</small>
+    <h2>今晚，谁和你上车？</h2>
+    <p>你们四个都拿着同一个座位的票。车窗外，十年前拆掉的站台突然亮了灯。</p>
+    <div class="row"><b>四人同屏 · 约 5 分钟</b><button id="demo">恢复原班人马</button></div>
+    <div id="seats"></div>
+    <div class="actions"><button class="primary" id="start">检票上车　→</button><button class="ghost" id="invite">带上我的 Agent</button></div>
+    <p class="muted">一个人也能代演四角。点座位可换角或带入自己的故事线索。现场由本地规则推进，页面不会连接你的 Agent。</p>
+  </div>
+  <div id="play" hidden aria-live="polite"></div>
+  <div class="row bottom"><a href="../../detail/fusheng/index.html">项目复盘 ↗</a><button id="erase">退出并清空</button></div>
+</section>
+</main>
+<dialog id="edit" aria-labelledby="editTitle">
+  <div class="row"><h2 id="editTitle">领取车票</h2><button id="close" aria-label="关闭">✕</button></div>
+  <details id="assist"><summary>请我的个人 Agent 写一张入场卡</summary>
+  <p>把下方提示词发给你自己的 Agent。它只需要问你几个问题。检查回复后，把 JSON 粘回来。</p>
+  <textarea readonly id="prompt" rows="4" aria-label="给个人 Agent 的提示词"></textarea>
+  <button id="copy" class="ghost">复制提示词</button>
+  <textarea id="import" rows="3" maxlength="1000" placeholder="粘贴 Agent 返回的 JSON" aria-label="角色卡 JSON"></textarea>
+  <button id="apply" class="ghost">读入下方，等我确认</button></details>
+  <span id="alert" role="status"></span>
+  <label>化名<input id="alias" maxlength="10" autocomplete="off"></label>
+  <div class="fields"><label>今晚想扮演的气质<select id="trait"><option>掌舵</option><option>观察</option><option>即兴</option><option>守护</option></select></label>
+  <label>随身信物<select id="object"><option>怀表</option><option>磁带</option><option>车票</option><option>提灯</option></select></label></div>
+  <label>一句虚构台词，可以留空<input id="voice" maxlength="48" placeholder="例如，下一站请叫醒我。" autocomplete="off"></label>
+  <label>表演边界<select id="limit"><option>可以提问</option><option>不向我提问</option><option>只做旁白</option></select></label>
+  <p id="match"></p>
+  <p class="muted">入场卡会在同一屏幕展示。请本人确认，仅用化名和虚构线索，不填隐私。随时可以跳过或清空。</p>
+  <button class="primary" id="approve">确认本局可用</button>
+</dialog>
+<script src="night.js"></script>
+</body></html>

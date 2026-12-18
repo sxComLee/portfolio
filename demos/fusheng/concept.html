@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101016">
+  <title>浮生新戏｜把一群人的真实底色，写成一晚只属于你们的故事</title>
+  <style>
+    :root {
+      --ink: #f5f1e8;
+      --muted: #aaa49e;
+      --paper: #e7dfd1;
+      --night: #101016;
+      --night-2: #1b1922;
+      --wine: #9f2c3b;
+      --coral: #e16f5a;
+      --gold: #d7ac62;
+      --line: rgba(245, 241, 232, .16);
+      --serif: "Songti SC", "STSong", "Noto Serif SC", serif;
+      --sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--night); }
+    body { margin: 0; overflow-x: hidden; color: var(--ink); background: var(--night); font-family: var(--sans); }
+    button { font: inherit; }
+    .site { overflow: hidden; }
+    .shell { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .18em; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    .section-title { max-width: 760px; margin: 20px 0 0; font-family: var(--serif); font-size: clamp(34px, 5vw, 62px); font-weight: 600; line-height: 1.18; letter-spacing: -.045em; }
+    .section-intro { max-width: 620px; margin: 24px 0 0; color: var(--muted); font-size: 16px; line-height: 1.9; }
+
+    .nav { position: absolute; z-index: 3; top: 0; left: 0; width: 100%; padding: 26px 0; }
+    .nav-inner { display: flex; min-width: 0; align-items: center; justify-content: space-between; }
+    .brand { color: var(--ink); text-decoration: none; font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: .08em; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: rgba(245, 241, 232, .7); font-size: 13px; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { padding: 9px 15px; border: 1px solid rgba(245, 241, 232, .5); color: var(--ink) !important; }
+
+    .hero { position: relative; min-height: 810px; display: grid; place-items: center; isolation: isolate; background: radial-gradient(circle at 77% 26%, rgba(159, 44, 59, .42), transparent 25%), radial-gradient(circle at 21% 75%, rgba(225, 111, 90, .22), transparent 30%), #101016; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; opacity: .24; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom, black, transparent 86%); }
+    .orbit, .orbit::before, .orbit::after { position: absolute; border: 1px solid rgba(245, 241, 232, .18); border-radius: 50%; content: ""; }
+    .orbit { width: min(59vw, 720px); aspect-ratio: 1; right: -6%; top: 96px; z-index: -1; animation: breathe 9s ease-in-out infinite; }
+    .orbit::before { width: 72%; aspect-ratio: 1; left: 14%; top: 14%; }
+    .orbit::after { width: 42%; aspect-ratio: 1; left: 29%; top: 29%; border-color: rgba(215, 172, 98, .65); }
+    .star { position: absolute; width: 9px; aspect-ratio: 1; border-radius: 50%; background: var(--gold); box-shadow: 0 0 22px 5px rgba(215, 172, 98, .4); }
+    .star-1 { top: 17%; right: 29%; } .star-2 { right: 9%; top: 53%; background: var(--coral); } .star-3 { right: 49%; top: 79%; width: 5px; }
+    .hero-copy { padding: 164px 0 90px; }
+    .hero h1 { max-width: 900px; margin: 26px 0 0; font-family: var(--serif); font-size: clamp(55px, 8vw, 112px); font-weight: 600; letter-spacing: -.08em; line-height: .98; }
+    .hero h1 em { display: block; color: var(--coral); font-style: normal; }
+    .hero-desc { max-width: 510px; margin: 32px 0 0; color: rgba(245, 241, 232, .72); font-size: 17px; line-height: 1.9; }
+    .mobile-only { display: none; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 47px; padding: 0 20px; border: 1px solid transparent; cursor: pointer; text-decoration: none; font-size: 14px; transition: transform .2s ease, background .2s ease, border .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--ink); color: var(--night); }
+    .button-quiet { border-color: rgba(245, 241, 232, .45); color: var(--ink); background: transparent; }
+    .hero-note { position: absolute; right: 0; bottom: 54px; width: min(310px, 40vw); padding-left: 19px; border-left: 1px solid var(--gold); color: rgba(245, 241, 232, .72); font-family: var(--serif); font-size: 15px; line-height: 1.75; }
+
+    .thesis { padding: 150px 0 132px; background: var(--paper); color: #17141a; }
+    .thesis .eyebrow { color: var(--wine); }
+    .thesis-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 11vw; align-items: end; }
+    .thesis h2 { margin: 22px 0 0; max-width: 680px; font-family: var(--serif); font-size: clamp(42px, 5.5vw, 76px); font-weight: 600; letter-spacing: -.065em; line-height: 1.1; }
+    .thesis h2 span { color: var(--wine); }
+    .thesis-side { border-left: 1px solid rgba(23, 20, 26, .25); padding-left: 28px; color: #5c5551; font-size: 15px; line-height: 1.9; }
+    .thesis-side strong { display: block; margin-bottom: 10px; color: #17141a; font-size: 13px; letter-spacing: .12em; }
+    .contrast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 86px; background: rgba(23, 20, 26, .18); }
+    .contrast-item { min-height: 185px; padding: 28px; background: var(--paper); }
+    .contrast-item b { display: block; color: var(--wine); font-family: var(--serif); font-size: 34px; font-weight: 600; }
+    .contrast-item span { display: block; margin-top: 17px; color: #504a46; font-size: 14px; line-height: 1.7; }
+
+    .experience { padding: 138px 0; background: #16151c; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 66px; counter-reset: step; }
+    .flow-item { position: relative; padding: 24px 8px 0; border-top: 1px solid var(--line); }
+    .flow-item::before { counter-increment: step; content: "0" counter(step); color: var(--coral); font-family: var(--serif); font-size: 17px; }
+    .flow-item h3 { margin: 35px 0 0; font-family: var(--serif); font-size: 25px; font-weight: 600; }
+    .flow-item p { margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .experience-tip { margin: 54px 0 0; padding: 19px 20px; border: 1px solid rgba(215, 172, 98, .38); color: #d7d0c5; font-size: 14px; line-height: 1.75; }
+    .experience-tip b { color: var(--gold); }
+
+    .demo { padding: 140px 0; background: #0d0d12; }
+    .demo-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+    .demo-header .section-intro { margin-bottom: 3px; }
+    .session { margin-top: 60px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(360px, 1.1fr); min-height: 530px; border: 1px solid var(--line); }
+    .characters { padding: 28px; border-right: 1px solid var(--line); background: #15141b; }
+    .characters-label { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; letter-spacing: .08em; }
+    .character-list { display: grid; gap: 10px; margin-top: 23px; }
+    .character { display: flex; gap: 14px; align-items: center; width: 100%; padding: 13px; border: 1px solid transparent; color: var(--ink); background: transparent; cursor: pointer; text-align: left; transition: .2s ease; }
+    .character:hover, .character[aria-pressed="true"] { border-color: rgba(225, 111, 90, .65); background: rgba(225, 111, 90, .08); }
+    .avatar { position: relative; flex: 0 0 40px; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: var(--avatar, var(--wine)); }
+    .avatar::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; top: 8px; left: 12px; background: rgba(255, 255, 255, .6); box-shadow: 0 16px 0 5px rgba(255, 255, 255, .6); }
+    .character-name { font-family: var(--serif); font-size: 17px; }
+    .character-meta { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .session-stage { position: relative; display: grid; place-items: center; padding: 38px; background: radial-gradient(circle at 52% 45%, rgba(159, 44, 59, .46), transparent 20%), radial-gradient(circle at 51% 49%, #35303e 0, #16151c 46%, #0d0d12 82%); }
+    .scene-lines { position: absolute; inset: 12%; opacity: .48; background: repeating-radial-gradient(ellipse at center, transparent 0 25px, rgba(245,241,232,.16) 26px 27px, transparent 28px 43px); }
+    .scene-card { position: relative; z-index: 1; width: min(100%, 480px); padding: 30px; border: 1px solid rgba(245, 241, 232, .4); background: rgba(16, 16, 22, .73); backdrop-filter: blur(8px); }
+    .scene-kicker { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .15em; }
+    .scene-card h3 { margin: 18px 0 0; font-family: var(--serif); font-size: clamp(30px, 4vw, 48px); font-weight: 600; letter-spacing: -.045em; }
+    .scene-card p { min-height: 73px; margin: 19px 0 0; color: rgba(245, 241, 232, .73); font-size: 14px; line-height: 1.85; }
+    .role-tag { display: inline-block; margin-top: 24px; padding: 8px 10px; border: 1px solid rgba(245, 241, 232, .22); color: var(--ink); font-size: 12px; }
+    .stage-label { position: absolute; z-index: 1; right: 22px; bottom: 21px; color: rgba(245, 241, 232, .48); font-size: 11px; letter-spacing: .12em; }
+
+    .architecture { padding: 144px 0; background: #e8e0d3; color: #1b171c; }
+    .architecture .eyebrow { color: var(--wine); }
+    .architecture .section-intro { color: #625c57; }
+    .system { position: relative; display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 28px; margin-top: 68px; }
+    .system::before { content: ""; position: absolute; top: 52%; left: 16%; width: 68%; border-top: 1px dashed rgba(23,20,26,.38); }
+    .system-node { position: relative; z-index: 1; min-height: 260px; padding: 28px; border: 1px solid rgba(23, 20, 26, .32); background: #eee9df; }
+    .system-node.center { transform: translateY(-18px); border-color: var(--wine); background: #24191f; color: var(--ink); box-shadow: 10px 12px 0 var(--wine); }
+    .node-index { color: var(--wine); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+    .center .node-index { color: var(--coral); }
+    .system-node h3 { margin: 32px 0 0; font-family: var(--serif); font-size: 27px; font-weight: 600; }
+    .system-node p { margin: 15px 0 0; color: #625c57; font-size: 14px; line-height: 1.75; }
+    .center p { color: rgba(245,241,232,.66); }
+    .guardrails { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 68px; border-top: 1px solid rgba(23,20,26,.25); }
+    .guardrail { padding: 25px 22px 0 0; }
+    .guardrail + .guardrail { padding-left: 22px; border-left: 1px solid rgba(23,20,26,.25); }
+    .guardrail b { display: block; font-family: var(--serif); font-size: 19px; }
+    .guardrail span { display: block; margin-top: 10px; color: #625c57; font-size: 13px; line-height: 1.65; }
+
+    .roadmap { padding: 140px 0 118px; background: var(--night); }
+    .roadmap-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8vw; }
+    .roadmap-list { margin: 0; padding: 0; list-style: none; }
+    .roadmap-list li { display: grid; grid-template-columns: 105px 1fr; gap: 24px; padding: 29px 0; border-top: 1px solid var(--line); }
+    .roadmap-list li:last-child { border-bottom: 1px solid var(--line); }
+    .time { color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+    .roadmap-list h3 { margin: 0; font-family: var(--serif); font-size: 25px; font-weight: 600; }
+    .roadmap-list p { margin: 12px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .decision { margin-top: 52px; padding: 27px; border: 1px solid rgba(225,111,90,.62); background: linear-gradient(135deg, rgba(159,44,59,.25), transparent 65%); }
+    .decision b { color: var(--coral); font-size: 12px; letter-spacing: .13em; }
+    .decision p { margin: 13px 0 0; color: #ddd6cc; font-family: var(--serif); font-size: 21px; line-height: 1.55; }
+
+    .closing { position: relative; padding: 146px 0; background: var(--wine); isolation: isolate; }
+    .closing::after { content: "错"; position: absolute; z-index: -1; right: 3%; bottom: -16%; color: rgba(245,241,232,.08); font-family: var(--serif); font-size: min(53vw, 680px); font-weight: 700; line-height: 1; }
+    .closing h2 { max-width: 850px; margin: 24px 0 0; font-family: var(--serif); font-size: clamp(45px, 7vw, 90px); font-weight: 600; letter-spacing: -.07em; line-height: 1.08; }
+    .closing p { max-width: 600px; margin: 30px 0 0; color: rgba(245,241,232,.75); font-size: 16px; line-height: 1.9; }
+    .footer { display: flex; align-items: center; justify-content: space-between; padding: 24px 0 0; margin-top: 90px; border-top: 1px solid rgba(245,241,232,.28); color: rgba(245,241,232,.65); font-size: 12px; }
+    .footer strong { color: var(--ink); font-family: var(--serif); font-size: 16px; letter-spacing: .08em; }
+
+    @keyframes breathe { 50% { transform: scale(1.04) rotate(3deg); } }
+    @media (max-width: 840px) {
+      .shell { width: min(calc(100% - 36px), 680px); }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { min-height: 730px; } .hero-note { right: 18px; width: 270px; bottom: 26px; }
+      .thesis-grid, .roadmap-grid { grid-template-columns: 1fr; gap: 35px; }
+      .contrast, .flow, .guardrails { grid-template-columns: 1fr 1fr; }
+      .session { grid-template-columns: 1fr; } .characters { border-right: 0; border-bottom: 1px solid var(--line); }
+      .system { grid-template-columns: 1fr; } .system::before { top: 13%; left: 50%; width: 1px; height: 73%; border-top: 0; border-left: 1px dashed rgba(23,20,26,.38); }
+      .system-node.center { transform: none; box-shadow: 7px 7px 0 var(--wine); }
+      .roadmap-list li { grid-template-columns: 82px 1fr; gap: 18px; }
+    }
+    @media (max-width: 520px) {
+      .nav { display: none; } .hero h1 { max-width: 100%; font-size: 48px; word-break: break-all; } .hero-desc { max-width: 100%; font-size: 15px; word-break: break-all; } .mobile-only { display: block; } .hero-copy { min-width: 0; padding-top: 140px; }
+      .hero-note { display: none; } .contrast, .flow, .guardrails { grid-template-columns: 1fr; }
+      .guardrail, .guardrail + .guardrail { padding: 20px 0 0; border-left: 0; }
+      .demo-header { display: block; } .session { min-height: 0; } .characters, .session-stage { padding: 20px; }
+      .scene-card { padding: 23px; } .roadmap-list li { grid-template-columns: 1fr; gap: 10px; }
+      .footer { align-items: flex-start; flex-direction: column; gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="site">
+    <section class="hero" id="top">
+      <span class="orbit"></span><span class="star star-1"></span><span class="star star-2"></span><span class="star star-3"></span>
+      <nav class="nav" aria-label="页面导航"><div class="shell nav-inner"><a class="brand" href="#top">浮生新戏</a><div class="nav-links"><a href="#experience">体验</a><a href="#system">系统</a><a href="#roadmap">路径</a><a class="nav-cta" href="index.html">发起一场新戏</a></div></div></nav>
+      <div class="shell hero-copy">
+        <div class="eyebrow">IMMERSIVE SOCIAL FICTION</div>
+        <h1>今晚，不做自己。<em>去过另一种人生。</em></h1>
+        <p class="hero-desc">一场由 AI 编排、由真实关系驱动的沉浸式聚会。<br class="mobile-only">它不是让人填空的剧本杀，<br class="mobile-only">而是为在场的每一个人，<br class="mobile-only">生成只能一起经历一次的平行人生。</p>
+        <div class="hero-actions"><a class="button button-primary" href="index.html">进入一局体验</a><a class="button button-quiet" href="#demo">查看原始选角</a></div>
+      </div>
+      <aside class="hero-note">“最动人的角色，不是被分配的身份，而是某个只在这群人之间成立的你。”</aside>
+    </section>
+
+    <section class="thesis" id="thesis"><div class="shell">
+      <div class="thesis-grid"><div><div class="eyebrow">THE PRODUCT THESIS</div><h2>不是再造一个剧本。<br>而是让 <span>关系</span> 成为世界观。</h2></div><div class="thesis-side"><strong>我们要解决的，不只是“玩什么”</strong>传统剧本杀把人塞进既定故事；酒馆式 AI 游戏等人来输入。浮生新戏从聚会里已经存在的性格、默契与张力出发，让故事主动找到人。</div></div>
+      <div class="contrast"><div class="contrast-item"><b>从任务</b><span>玩家推进预设线索与目标</span></div><div class="contrast-item"><b>到关系</b><span>每个人的选择改变群体叙事</span></div><div class="contrast-item"><b>从扮演</b><span>获得一个恰好适合你的“第二身份”</span></div></div>
+    </div></section>
+
+    <section class="experience" id="experience"><div class="shell">
+      <div class="eyebrow">ONE NIGHT, ONE WORLD</div><h2 class="section-title">一场聚会，如何变成另一个宇宙？</h2><p class="section-intro">产品不要求用户把人生交出来。每个人只授权愿意用于创作的“叙事档案”：个性偏好、人生片段、避雷主题与角色边界；其余永远留在自己手里。</p>
+      <div class="flow"><article class="flow-item"><h3>入场</h3><p>个人 Agent 提供经过选择与确认的故事素材，所有人先设定舒适边界。</p></article><article class="flow-item"><h3>编剧</h3><p>中控 Agent 读取群体氛围，生成冲突、秘密与每个人不可替代的角色弧光。</p></article><article class="flow-item"><h3>共演</h3><p>语音、空间、道具与真人互动共同推进。AI 是导演，不抢走人的戏。</p></article><article class="flow-item"><h3>余响</h3><p>结束后只沉淀经本人同意的共同记忆，成为下一次相遇的新伏笔。</p></article></div>
+      <div class="experience-tip"><b>关键体验原则：</b>人永远拥有“跳过、重置、退出、遗忘”的权利。沉浸感来自信任，而不是信息攫取。</div>
+    </div></section>
+
+    <section class="demo" id="demo"><div class="shell">
+      <div class="demo-header"><div><div class="eyebrow">A PLAYABLE MOMENT</div><h2 class="section-title">同一列夜车，<br>四个不同的人生入口。</h2></div><p class="section-intro">点击任意角色，看看中控 Agent 如何不靠“标签”，而靠可解释的叙事线索，为他们安放一个位置。</p></div>
+      <div class="session">
+        <div class="characters"><div class="characters-label"><span>本局参与者</span><span>已授权叙事线索</span></div><div class="character-list" role="group" aria-label="选择本局角色">
+          <button class="character" type="button" aria-pressed="true" data-name="阿湛" data-role="失忆的列车调度员" data-line="你擅长在混乱里给出方向，却很少承认自己也会害怕失控。今晚，你发现所有列车时刻表都出自自己的笔迹。" data-color="#9f2c3b"><span class="avatar" style="--avatar:#9f2c3b"></span><span><span class="character-name">阿湛</span><span class="character-meta">冷静 · 控制感 · 不愿麻烦别人</span></span></button>
+          <button class="character" type="button" aria-pressed="false" data-name="小鹿" data-role="来自未来的证词收藏家" data-line="你总把别人的故事记得很清楚。可这趟车上，有一段关于你的记忆，被所有乘客共同删除了。" data-color="#d7ac62"><span class="avatar" style="--avatar:#d7ac62"></span><span><span class="character-name">小鹿</span><span class="character-meta">共情 · 观察者 · 敏锐的记忆</span></span></button>
+          <button class="character" type="button" aria-pressed="false" data-name="阿澈" data-role="最后一站的逃票诗人" data-line="你习惯用玩笑把重要的事说轻一点。现在，车票上出现了一行只有你看得见的字：这一站，不能下车。" data-color="#e16f5a"><span class="avatar" style="--avatar:#e16f5a"></span><span><span class="character-name">阿澈</span><span class="character-meta">幽默 · 回避 · 对自由执着</span></span></button>
+          <button class="character" type="button" aria-pressed="false" data-name="知夏" data-role="掌管重逢的站台灯长" data-line="你相信每件事都有更温和的解决方式。但当列车停电，唯一的光源需要以一段秘密作为燃料。" data-color="#5b789b"><span class="avatar" style="--avatar:#5b789b"></span><span><span class="character-name">知夏</span><span class="character-meta">温柔 · 连接者 · 害怕冲突</span></span></button>
+        </div></div>
+        <div class="session-stage"><div class="scene-lines"></div><article class="scene-card" id="scene-card"><div class="scene-kicker">第 01 幕 · 不存在的夜车</div><h3 id="scene-name">阿湛</h3><p id="scene-line">你擅长在混乱里给出方向，却很少承认自己也会害怕失控。今晚，你发现所有列车时刻表都出自自己的笔迹。</p><span class="role-tag" id="scene-role">失忆的列车调度员</span></article><span class="stage-label">CENTRAL AGENT / LIVE CASTING</span></div>
+      </div>
+    </div></section>
+
+    <section class="architecture" id="system"><div class="shell">
+      <div class="eyebrow">THE TRUST ARCHITECTURE</div><h2 class="section-title">真正的护城河，不是模型。<br>是每个人愿意把故事交给你。</h2><p class="section-intro">“个人 Agent + 聚会中控”不是数据汇总器，而是一套将授权、创作和记忆分开的协作机制。</p>
+      <div class="system"><article class="system-node"><div class="node-index">01 / PERSONAL AGENT</div><h3>我的叙事档案</h3><p>用户可见、可编辑、可撤回。只提取本局所需的创作线索，而不暴露原始个人信息。</p></article><article class="system-node center"><div class="node-index">02 / CENTRAL DIRECTOR</div><h3>群体叙事引擎</h3><p>即时平衡戏份、关系张力与情绪安全；生成“对这群人有意义”的世界与分支。</p></article><article class="system-node"><div class="node-index">03 / SHARED MEMORY</div><h3>共同记忆胶囊</h3><p>只有经所有相关参与者确认的内容才会留下。它属于这次共同经历，而不是平台资产。</p></article></div>
+      <div class="guardrails"><div class="guardrail"><b>最小化授权</b><span>只取创作所需，不碰无关隐私。</span></div><div class="guardrail"><b>透明角色</b><span>解释角色为何匹配，允许一键换角。</span></div><div class="guardrail"><b>边界优先</b><span>禁区、强度与主题可预设、可临时调整。</span></div><div class="guardrail"><b>会后遗忘</b><span>本局素材默认过期，记忆留存必须单独确认。</span></div></div>
+    </div></section>
+
+    <section class="roadmap" id="roadmap"><div class="shell roadmap-grid"><div><div class="eyebrow">FROM HERE TO THERE</div><h2 class="section-title">先让一间客厅相信。<br>再让世界长出来。</h2><div class="decision"><b>当前最重要的产品判断</b><p>先验证“AI 能否让一群熟人更想靠近”，而不是先证明硬件有多沉浸。</p></div></div><ol class="roadmap-list"><li><div class="time">0—6 个月</div><div><h3>线下聚会导演</h3><p>从 4—8 人的语音/手机协同开始：真人在场，中控 Agent 负责角色、节奏、分支和可回看的共同记忆。</p></div></li><li><div class="time">6—18 个月</div><div><h3>空间化的混合现实</h3><p>让房间、道具和手机 AR 成为场景的一部分。重点不是“炫技”，而是让现实关系有新的表达方式。</p></div></li><li><div class="time">18—36 个月</div><div><h3>可进入的社会世界</h3><p>接入 VR 与线上社交空间。个人 Agent 带着经授权的叙事连续性，帮助陌生人更自然地相遇、协作与成为朋友。</p></div></li></ol></div></section>
+
+    <section class="closing" id="closing"><div class="shell"><div class="eyebrow" style="color:#f7d08a">FUSHENG NEW PLAY</div><h2>我们不出售逃离现实。<br>我们设计一次<br>更懂彼此的相遇。</h2><p>“浮生新戏”是一种新型社交娱乐：让 AI 写下场景，让人把故事真正活出来。</p><a class="button button-primary" href="#top" style="margin-top:35px">回到故事开端 ↑</a><footer class="footer"><strong>浮生新戏</strong><span>沉浸式互动娱乐 · 概念提案 / 2026</span></footer></div></section>
+  </main>
+  <script>
+    const characters = document.querySelectorAll('.character');
+    const name = document.getElementById('scene-name');
+    const line = document.getElementById('scene-line');
+    const role = document.getElementById('scene-role');
+    const card = document.getElementById('scene-card');
+    characters.forEach((character) => {
+      character.addEventListener('click', () => {
+        characters.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+        character.setAttribute('aria-pressed', 'true');
+        name.textContent = character.dataset.name;
+        line.textContent = character.dataset.line;
+        role.textContent = character.dataset.role;
+        card.animate([{ opacity: .35, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 260, easing: 'ease-out' });
+      });
+    });
+  </script>
+</body>
+</html>

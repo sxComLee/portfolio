@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' file: 'unsafe-inline'">
+<title>纸序 · 公众号排版工作室</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+ <a href="../../index.html">← 作品集</a><h1>纸序 <span>公众号排版工作室</span></h1><a href="../../detail/paper/index.html">项目复盘 ↗</a>
+</header>
+<main>
+<section id="editor">
+ <div class="bar"><h2>写作</h2><div><button id="sample">载入示例</button><button id="clear">清空</button></div></div>
+ <label for="title">文章标题</label>
+ <input id="title" maxlength="90" placeholder="写个标题">
+ <div class="bar textbar"><label for="body">正文</label><span id="count"></span></div>
+ <div class="tools"><button id="section">＋ 小标题</button><button id="bold"><b>B</b> 加粗</button><button id="quote">❝ 引用</button><button id="add">▧ 插入图片</button></div>
+ <textarea id="body" maxlength="35000" placeholder="在这里粘贴正文，换行分段。用 # 写小标题，用 > 添加引用。"></textarea>
+ <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+ <div class="tip">点击预览中的图片即可替换。正文和图片只在当前页面处理，刷新后清空。</div>
+ <div class="controls">
+ <label>主题<select id="theme"></select></label>
+ <label>版式<select id="layout"><option>主题特写</option><option>分步手册</option><option>卡片折页</option></select></label>
+ <label>字号<select id="size"><option>15</option><option selected>16</option><option>17</option><option>18</option></select></label>
+ </div>
+ <div id="swatches"></div>
+</section>
+<section id="board">
+ <div class="bar"><h2>手机预览</h2><div><button id="save">导出 HTML</button><button class="primary" id="copy">复制图文</button></div></div>
+ <div id="scroll"><article id="paper"></article></div>
+ <p class="tip">粘贴到公众号后请核对格式和配图，部分编辑器会过滤本地图片。</p>
+</section>
+</main>
+<div id="message" role="status"></div>
+<script src="themes.js"></script><script src="studio.js"></script>
+</body></html>

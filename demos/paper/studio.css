@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.65 system-ui,"PingFang SC",sans-serif;background:#f1f3ef;color:#233c34}
+header,main{margin:auto;max-width:1260px;padding:0 4%}
+header,.bar,.tools,.controls,#swatches{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:80px}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+header a,.bar button{font-size:14px}
+h1,h2,p{margin:0}
+h1{font:700 25px "Songti SC",serif;letter-spacing:2px}
+h1 span{font:13px system-ui;letter-spacing:.13em;border-left:1px solid #30534866;margin-left:6px;padding-left:14px}
+h2{font-size:19px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:680px;height:calc(100svh - 108px);max-height:975px}
+section#editor,section#board{display:flex;flex-direction:column;border-radius:20px;padding:24px 30px;background:white;min-width:0;min-height:0}
+section#board{background:#e1e9e2}
+.bar{margin-bottom:20px}
+button{border:0;background:none;padding:7px 10px;border-radius:8px;font-size:13px}
+button:hover{background:#183c3310}
+button.primary{background:#215745;color:white;padding:9px 16px}
+button.primary:hover{background:#19382b}
+button:disabled{opacity:.6;cursor:default}
+label{font-size:13px;color:#53675e;font-weight:600}
+input,textarea,select{background:white;font:inherit;border:1px solid #d9dfd9;color:#253a31;padding:10px 12px;border-radius:9px;width:100%;margin-top:6px}
+input{font-size:18px;font-weight:650}
+select{padding:8px 6px;font-size:14px}
+textarea{line-height:1.9;margin-top:0;resize:none;flex:1;min-height:160px;border-radius:0 0 9px 9px;padding:14px}
+:focus-visible{outline:2px solid #558976;outline-offset:1px}
+.textbar{margin:15px 0 6px}
+.tools{justify-content:flex-start;border:1px solid #d9dfd9;border-bottom:0;background:#f6f8f5;padding:3px 6px;border-radius:9px 9px 0 0;gap:2px}
+.tip,#count{font-size:12px;color:#586c63}.tip{margin:10px 0 0}
+.controls{margin:16px 0 10px;gap:14px}
+.controls label{flex:2;min-width:0}.controls label:last-child{flex:1}
+#swatches{justify-content:flex-start;gap:10px;flex-wrap:wrap}
+#swatches button{border:1px solid #24372a18;width:28px;height:28px;border-radius:50%;padding:0}
+#swatches [aria-pressed=true]{outline:2px solid #1a4939;outline-offset:2px}
+#scroll{min-height:0;overflow:auto;flex:1;padding:0 8px 12px;scrollbar-width:thin}
+#paper{max-width:390px;margin:auto;box-shadow:0 4px 20px #37534212;min-height:95%;background:white}
+#paper img{cursor:pointer}
+#paper img:hover{outline:3px solid #558976}
+#board .tip{text-align:center}
+#message:not(:empty){position:fixed;bottom:28px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:12px 18px;border-radius:14px;background:#203a32;color:white;font-size:14px;box-shadow:0 8px 40px #17241e26}
+@media(max-width:920px){header,main{padding:0 2%}section#editor,section#board{padding:18px 16px}main{gap:10px}.tools button{padding:7px 5px}}
+@media(max-width:750px){header{height:62px;padding:0 5%}h1 span{display:none}main{display:flex;flex-direction:column;height:auto;max-height:none;padding-bottom:18px}section#editor,section#board{min-height:auto}textarea{flex:none;height:220px;font-size:16px}.bar{margin-bottom:10px}.textbar{margin-bottom:6px}#scroll{overflow:visible;padding:0}.tools button{font-size:12px}#board .bar{position:sticky;top:0;background:#e1e9e2;padding:6px 0;z-index:1}#swatches{gap:8px}#swatches button{width:24px;height:24px}}

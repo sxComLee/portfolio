@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="zh-CN" data-astro-cid-37fxchfa> <head><meta charset="UTF-8"><meta name="description" property="og:description"><meta name="keywords"><meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v6.4.4"><title>Agent 双榜日报 · 2026 年 12 月 17 日</title><link rel="icon" type="image/svg+xml" href="../mark.svg"><script>
+	const getThemePreference = () => {
+		if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
+			return localStorage.getItem('theme');
+		}
+		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+	};
+	const isDark = getThemePreference() === 'dark';
+	document.documentElement.classList[isDark ? 'add' : 'remove']('theme-dark');
+
+	if (typeof localStorage !== 'undefined') {
+		// Watch the document element and persist user preference when it changes.
+		const observer = new MutationObserver(() => {
+			const isDark = document.documentElement.classList.contains('theme-dark');
+			localStorage.setItem('theme', isDark ? 'dark' : 'light');
+		});
+		observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+	}
+</script><!-- GA4 跟踪代码 --><!-- UMAMIId 跟踪代码 --><link rel="stylesheet" href="../_astro/BaseLayout.BANYnWss.css"></head> <body id="top" class="_body" data-astro-cid-37fxchfa> <div class="" data-astro-cid-37fxchfa> <header class="top wrap"> <a href="../index.html" class="brand"><img src="../mark.svg" alt="" width="37" height="37">李将<span>JIANG LI</span></a> <nav aria-label="主导航"> <a href="../index.html">作品集</a><a href="../project/index.html">项目索引</a><a href="../about/index.html">关于我</a> <theme-toggle data-astro-cid-x3pjskd3="true"> <button type="button" aria-label="切换深色模式" data-astro-cid-x3pjskd3> <!-- <span class="sr-only">Dark theme</span> --> <span class="icon light" data-astro-cid-x3pjskd3><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 256 256" aria-hidden="true" stroke="currentcolor" fill="currentcolor" class="astro-patnjmll" data-astro-cid-patnjmll> <g data-astro-cid-patnjmll><circle cx="128" cy="128" r="60" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M128 36V16M63 63 49 49m-13 79H16m47 65-14 14m79 13v20m65-47 14 14m13-79h20m-47-65 14-14"/></g>  </svg></span> <span class="icon dark" data-astro-cid-x3pjskd3><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 256 256" aria-hidden="true" stroke="currentcolor" fill="currentcolor" class="astro-patnjmll" data-astro-cid-patnjmll> <g data-astro-cid-patnjmll><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M216 112V64m24 24h-48m-24-64v32m16-16h-32m65 113A92 92 0 0 1 103 39h0a92 92 0 1 0 114 114Z"/></g>  </svg></span> </button> </theme-toggle>  <script type="module">class n extends HTMLElement{constructor(){super();const e=this.querySelector("button"),t=s=>{document.documentElement.classList[s?"add":"remove"]("theme-dark"),e.setAttribute("aria-pressed",String(s))};e.addEventListener("click",()=>t(!this.isDark())),t(this.isDark())}isDark(){return document.documentElement.classList.contains("theme-dark")}}customElements.define("theme-toggle",n);</script> </nav> </header>  <main class="wrap"><article class="story report"><a class="back" href="../detail/radar/index.html">← 返回双榜日报</a><h1 id="agent-论文与开源双榜日报2026-12-17">Agent 论文与开源双榜日报｜2026-12-17</h1>
+<p><strong>结论</strong>：优先关注 SkillRefiner 的历史轨迹改进流程、CertMem 的冲突记忆处理，以及 Promptfoo 的评测能力。多 Agent 的重复信息可能掩盖独有证据，增加角色前应先观察信息覆盖。今天交付 5 篇论文、10 个项目，其中 4 篇论文来自 12 月 16 日榜，1 篇来自 15 日榜，不能视为今日新增。</p>
+<p>采集时间为北京时间 12 月 17 日 08:56 起。HF 17 日接口返回 HTTP 400，补用 16 日榜及 15 日榜。GitHub 使用 17 日 Python、TypeScript Daily 页面，榜单为滚动窗口。已对照可读的近七天日报，12 日历史缺失，去重覆盖不完整。论文上榜日期与首次提交日期不同。</p>
+<h2 id="论文">论文</h2>
+<ol>
+<li>
+<p><a href="https://arxiv.org/abs/2612.22969">SkillRefiner</a>｜16 日上榜，原文页面列首次提交为 9 月 30 日。用历史成功与失败轨迹归纳行为，再依据证据修改 Skill。作者报告在电子表格、数学和代码审查任务中改善效果，优化过程的 token 用量为对照方法的约 1/1.4 至 1/42。产品上可用于把线上失败沉淀为流程改进，工程上可参考轨迹聚类和修改审查。结论依赖历史样本与反馈质量。已有<a href="https://github.com/OpenHands/SkillRefiner">作者实现</a>，未复现实验。</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2612.24625">CertMem</a>｜16 日上榜，15 日提交。针对事实时间不明、来源冲突和依赖失效，保留多个版本，仅在所有优先修复结果一致时回答。适合产品定义何时追问用户，工程上可借鉴事实来源与有效时间字段。抽取错误仍可能污染判断，保守回答也可能降低覆盖率。<a href="https://github.com/EonHao/CertMem">作者实现</a>可见，未运行。</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2612.24280">More Agents, More Echo</a>｜16 日上榜，15 日提交。研究多智能体反复转述共享事实、忽视独有事实的问题，提出用事实指纹识别接收方缺失的信息。可用于评估协作是否真正增加信息，工程上可借鉴去重机制。依赖事实单元可识别及参与者合作，开放文本下效果仍需验证。<a href="https://github.com/EonHao/AgentEcho">作者实现</a>可见。</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2612.22634">AS1Bench</a>｜16 日上榜，14 日提交。覆盖技能选择、记忆相关性和验证等局部决策，含 8 个领域、80 类任务、15,696 条文本。作者报告 18 个模型综合准确率为 44.3%–76.2%。产品可用其任务划分设计验收，工程可借鉴统一接口。局部判断得分不能代替端到端成功率，未确认官方仓库。</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2612.21234">PreMortem</a>｜15 日上榜，13 日提交。用 448 项代码变更研究执行前能否预测收益。作者报告基于计划的任务内 AUROC 为 0.602–0.728。产品可用于讨论哪些实验值得优先投入，工程可把预测作为筛选信号。排序能力有限，不能替代真实测试，未确认官方实现。</p>
+</li>
+</ol>
+<h2 id="开源项目">开源项目</h2>
+<p>以下均静态阅读 README、许可、提交记录及可见问题，未安装或运行。提交日期为所见记录的 UTC 日期，问题仅代表用户或维护者的报告。项目关联论文以作者明确链接为准，未确认关联的项目不作学术背书。</p>
+<ol>
+<li><a href="https://github.com/promptfoo/promptfoo">Promptfoo</a>｜LLM 评测与红队测试。产品可定义回归用例，工程可接入 CI。MIT，README 有快速开始，12/16 有提交。<a href="https://github.com/promptfoo/promptfoo/issues/13341">问题记录</a>涉及目标报错被错误评分，评审时需区分基础设施失败和模型结果。未核实所有评测插件表现。</li>
+<li><a href="https://github.com/wshobson/agents">wshobson/agents</a>｜面向编码工具的角色、技能和工作流集合。产品可参考职责拆分，工程可检查技能组织方式。MIT，README 有使用说明，12/14 有提交。<a href="https://github.com/wshobson/agents/issues/890">问题</a>提出固定依赖版本和执行前审查。插件质量与权限需分别核对。</li>
+<li><a href="https://github.com/anthropics/knowledge-work-plugins">Knowledge Work Plugins</a>｜Anthropic 的知识工作插件集。产品可参考业务场景划分，工程可查看 MCP 配置。根目录 Apache-2.0，12/14 有提交，README 提供插件入口。<a href="https://github.com/anthropics/knowledge-work-plugins/issues/1489">问题</a>涉及设计无障碍标准。各插件依赖与服务权限仍需核对。</li>
+<li><a href="https://github.com/vllm-project/vllm-ascend">vLLM Ascend</a>｜为昇腾设备提供 vLLM 插件。产品可评估国产硬件部署路径，工程可参考支持矩阵。Apache-2.0，12/16 有提交，README 链接部署文档及版本。 <a href="https://github.com/vllm-project/vllm-ascend/issues/26597">问题</a>记录每日测试失败。依赖具体硬件和版本组合。</li>
+<li><a href="https://github.com/google-research/timesfm">TimesFM</a>｜时间序列预测基础模型。可用于产品运营趋势辅助判断，工程可参考预测接口。代码 Apache-2.0，最近可见提交 11/13，README 链接 ICML 论文和示例。<a href="https://github.com/google-research/timesfm/issues/587">许可问题</a>涉及模型权重使用范围，权重许可需另核对。</li>
+<li><a href="https://github.com/apache/superset">Apache Superset</a>｜数据探索与 BI 仪表板。产品可构建 Agent 运营视图，工程可参考数据连接和嵌入机制。Apache-2.0，12/16 有提交，README 有文档入口。<a href="https://github.com/apache/superset/issues/47738">问题</a>报告嵌入式透视表权限错误，接入需验证租户隔离。</li>
+<li><a href="https://github.com/jitsi/jitsi-meet">Jitsi Meet</a>｜视频会议应用。可作为语音 Agent 会议场景参考，工程可研究会议前端与服务边界。Apache-2.0，12/17 有提交，README 提供部署入口。<a href="https://github.com/jitsi/jitsi-meet/issues/18762">问题</a>涉及字幕按钮行为，实时音视频部署复杂。</li>
+<li><a href="https://github.com/nuxt/nuxt">Nuxt</a>｜Vue 全栈框架。产品可快速搭建 Agent 控制台，工程可使用服务端路由与渲染能力。MIT，12/15 可见 5.0 alpha 提交，README 有起步指南。<a href="https://github.com/nuxt/nuxt/issues/37620">问题</a>报告服务端路由类型生成问题，预览版本需谨慎。</li>
+<li><a href="https://github.com/konvajs/konva">Konva</a>｜二维画布交互库。产品可设计 Agent 辅助编辑画布，工程可参考图形事件和导出。MIT，12/09 有版本提交，README 有示例入口。<a href="https://github.com/konvajs/konva/issues/2072">问题</a>请求原生 SVG 导出，格式支持需单独确认。</li>
+<li><a href="https://github.com/motiondivision/motion">Motion</a>｜网页动画库。产品可用动画表达 Agent 执行状态，工程可参考 React、Vue 动画接口。MIT，README 有示例与安装说明，12/15 的提交 feed 仅显示通用标题，具体变更未核实。<a href="https://github.com/motiondivision/motion/issues/4176">问题</a>报告退出动画组件未移除。动画状态仍需与真实任务状态同步。</li>
+</ol>
+<p><strong>交叉观察（推断）</strong>：论文强调证据来源、冲突和反馈，工程项目提供评测、工作流与界面组件。对 Agent 产品，先明确失败分类及验收信号，再判断是否需要更复杂的记忆或多角色架构。</p>
+<p><strong>可选验证，约 15 分钟</strong>：取一条脱敏的 Agent 失败记录，手工写出预期结果、实际结果、关键证据和可修改的 Skill 步骤，再拟一个回归用例。成功信号是另一位读者能依据同一证据判断改动是否修复原失败，并识别一个可能的回归风险。无需运行第三方仓库。</p>
+<p>所有性能数字均为论文作者报告。已阅读论文相关内容和项目公开资料，未运行代码、模型或基准。榜单热度不代表生产成熟度。</p><a href="../detail/radar/index.html" class="primary">回到作品介绍 →</a></article></main>  <footer class="wrap foot"><span>李将 &nbsp; / &nbsp; 2026</span><span>基于 <a href="https://github.com/ricocc/public-portfolio-site" target="_blank" rel="noreferrer">Rico Portfolio ↗</a> 制作</span><a href="#top">回到顶部 ↑</a></footer> </div> <script type="module">addEventListener("load",()=>document.documentElement.classList.add("loaded"));</script> </body> </html>

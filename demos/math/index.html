@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>甲种本 · 集合实验室</title><link rel="stylesheet" href="../lab.css">
+<style>
+.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
+svg{display:block;width:100%;margin:8px auto 12px}
+svg text{fill:#172947;font:600 15px system-ui}#areas path{fill:#f0f3fa;stroke:#36559e;stroke-width:1.5}#areas path.lit{fill:#b7cef9}
+form{display:flex;margin:12px 0;gap:12px}form button{flex-shrink:0}#quiz{margin-top:8px}#answer{color:#254cac}#elements{font-size:13px;text-align:center}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:0}}
+</style></head>
+<body>
+<header><a href="../../index.html">← 作品集</a><a href="../../detail/math/index.html">项目复盘 ↗</a></header>
+<main><small>代数　 /　自编互动练习</small><h1>两个集合，三块区域</h1><p>改写 A 和 B，观察蓝色区域。集合里的重复元素只算一次。</p>
+<div class="grid">
+<section><h2>输入元素</h2><p>用逗号或空格分开，留空代表空集。</p>
+<label for="a">集合 A</label><input id="a" value="1, 2, 3, 4" maxlength="100">
+<label for="b">集合 B</label><input id="b" value="3, 4, 5, 6" maxlength="100">
+<nav><button id="shuffle">随机出题</button><button id="swap">交换 A 和 B</button></nav></section>
+<section><h2>选择运算</h2><nav id="ops"><button>交集 ∩</button><button>并集 ∪</button><button>差集 A − B</button></nav>
+<svg viewBox="0 0 400 200" role="img" aria-label="文氏图，蓝色表示选中区域">
+<g id="areas"><path d="M200 30.6 A88 88 0 1 0 200 169.4 A88 88 0 0 1 200 30.6"/>
+<path d="M200 30.6 A88 88 0 0 0 200 169.4 A88 88 0 0 0 200 30.6"/>
+<path d="M200 30.6 A88 88 0 1 1 200 169.4 A88 88 0 0 0 200 30.6"/></g>
+<g text-anchor="middle"><text x="95" y="61">A</text><text x="305" y="61">B</text><text x="110" y="106"></text><text x="200" y="106"></text><text x="290" y="106"></text></g>
+</svg><p id="result" aria-live="polite"></p><p id="explain"></p></section></div>
+<section><h2>换个角度想一想</h2><p id="quiz"></p><form><input type="number" min="0" step="1" required aria-label="元素个数" placeholder="输入元素个数"><button class="primary">检查答案</button></form><p id="answer" role="status"></p></section>
+</main><script src="sets.js"></script></body></html>
