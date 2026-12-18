@@ -1,0 +1,32 @@
+3D 山河 · 李将基于《江山时序》开发的非官方衍生作品
+2026-12-18
+
+用法
+从秦直道沿线选两个位置，高亮所选区段，或点「秦岭山势」转到山脊上空。
+桌面端按住鼠标右键拖动可调整朝向与视角，触屏设备可用双指旋转和倾斜。
+底层使用现代地形。滑动时间轴改变历史内容，地形不随年代改变。
+路线用历史节点示意大致走向，不作精确复原、测量、导航或徒步指引。
+
+开源与改动
+江山时序 Jiangshan Atlas © DeanChensj 与贡献者
+https://github.com/DeanChensj/jiangshan-map
+https://github.com/DeanChensj/jiangshan-map/blob/main/README_ZH.md#数据来源与授权
+三维提案及原作者反馈 https://github.com/DeanChensj/jiangshan-map/pull/611
+本版在个人分支上继续开发。三维提案未合入上游，后续选段功能也由个人分支提供。
+李将于 2026-12-18 整理本版的入口、界面、三维渲染、地形加载、历史图层、路线选段及说明。
+移除政权、郡州府及现代行政区划边界，取消外部统计、手绘和逐点测高。
+本目录衍生程序按 GNU GPL v3 提供，不作担保。见 LICENSE.txt。
+同目录 terrain-source.zip 提供此版网页、可编辑脚本与配套静态资源。解压后可用静态 HTTP 服务打开。
+MapLibre GL JS 5.24.0 与相关组件的许可见 assets/vendor/maplibre-gl-5.24.0/LICENSE.txt。
+https://github.com/maplibre/maplibre-gl-js/tree/v5.24.0
+
+地形与资料
+上游资料包括地名、事件、行迹、路线、地形晕渲及公有领域水系。海面轮廓来自 Natural Earth。
+https://www.naturalearthdata.com/
+Mapzen Terrain Tiles，数据托管于 AWS Open Data。
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+SRTM 与 GMTED2010 来源为美国地质调查局 USGS，ETOPO1 来源为美国国家海洋和大气管理局 NOAA。
+本版根据真实高程生成显示数据，将每个样点取整至最近的 64 米倍数，未随附原始高精度瓦片。
+秦岭及秦直道周边最高使用第 8 级地形瓦片。其他区域使用较粗的区域地形。
+缩放和调整高度倍率只改变观看效果。
