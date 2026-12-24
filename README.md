@@ -6,7 +6,7 @@
 
 - [纸序](https://sxcomlee.github.io/portfolio/demos/paper/)：三栏公众号排版台，支持 22 套主题、插图混排、可编辑 SVG / SMIL 积木与 Codex 式批注 Diff 修订。
 - [江山时序 · 3D 山河](https://sxcomlee.github.io/portfolio/demos/terrain/)：切换 18 个历史时期、旋转真实三维地形，并沿秦直道点选古道区段。
-- [浮生新戏](https://sxcomlee.github.io/portfolio/demos/fusheng/)：AI 派对导演引擎，通过个人 Agent 叙事卡动态匹配世界观、重写群像剧本，并生成可脱敏记忆胶囊。
+- [浮生新戏](https://sxcomlee.github.io/portfolio/demos/fusheng/)：AI 历史共演导演引擎，由个人 Agent 输出性格底色，导演 Agent 匹配真实历史名场面与人物选角，同台共演并生成平行历史对照与同台票根。
 - [路友旅行](https://sxcomlee.github.io/portfolio/demos/travel/)：旅友小程序 H5 与电脑运营后台双端联动，支持逐日行程编排、素材库、内容矩阵与分享海报。
 - [Agent 双榜日报](https://sxcomlee.github.io/portfolio/demos/radar/)：HF Papers × GitHub Trending 全链路可溯源情报雷达，含每日结论、交叉观察与 15 分钟验证实验。
 - [甲种本 · 交互教材](https://sxcomlee.github.io/portfolio/demos/math/)：12 册经典甲种本暖纸三栏交互课本，含集合、三角函数、黎曼和与斜面受力等实时可视化实验。
