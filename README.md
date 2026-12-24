@@ -2,16 +2,16 @@
 
 [打开作品集](https://sxcomlee.github.io/portfolio/) · [项目索引与分工](https://sxcomlee.github.io/portfolio/project/) · [关于我](https://sxcomlee.github.io/portfolio/about/)
 
-我做 AI 产品，也写代码。可以直接在浏览器里试用这七件作品。
+我是李将，AI 产品经理兼全栈开发者。可以直接在浏览器里试用这七件可交互作品：
 
-- 用 [纸序](https://sxcomlee.github.io/portfolio/demos/paper/) 给文章换版式、配图和导出 HTML。
-- 在 [3D 山河](https://sxcomlee.github.io/portfolio/demos/terrain/) 中切换朝代、旋转真实地形，点选秦直道的起点与终点。
-- 带上个人 Agent 写的车票，在 [浮生新戏](https://sxcomlee.github.io/portfolio/demos/fusheng/) 里和朋友演一场夜车故事。
-- 在 [路友旅行](https://sxcomlee.github.io/portfolio/demos/travel/) 里挑选、收藏线路。
-- 检索 [Agent 双榜日报](https://sxcomlee.github.io/portfolio/demos/radar/) 归档中的论文和开源项目。
-- 用 [甲种本集合实验室](https://sxcomlee.github.io/portfolio/demos/math/) 观察集合运算。
-- 在 [主理人议事厅](https://sxcomlee.github.io/portfolio/demos/council/) 里梳理一个难题。
+- [纸序](https://sxcomlee.github.io/portfolio/demos/paper/)：三栏公众号排版台，支持 22 套主题、插图混排、可编辑 SVG / SMIL 积木与 Codex 式批注 Diff 修订。
+- [江山时序 · 3D 山河](https://sxcomlee.github.io/portfolio/demos/terrain/)：切换 18 个历史时期、旋转真实三维地形，并沿秦直道点选古道区段。
+- [浮生新戏](https://sxcomlee.github.io/portfolio/demos/fusheng/)：AI 派对导演引擎，通过个人 Agent 叙事卡动态匹配世界观、重写群像剧本，并生成可脱敏记忆胶囊。
+- [路友旅行](https://sxcomlee.github.io/portfolio/demos/travel/)：旅友小程序 H5 与电脑运营后台双端联动，支持逐日行程编排、素材库、内容矩阵与分享海报。
+- [Agent 双榜日报](https://sxcomlee.github.io/portfolio/demos/radar/)：HF Papers × GitHub Trending 全链路可溯源情报雷达，含每日结论、交叉观察与 15 分钟验证实验。
+- [甲种本 · 交互教材](https://sxcomlee.github.io/portfolio/demos/math/)：12 册经典甲种本暖纸三栏交互课本，含集合、三角函数、黎曼和与斜面受力等实时可视化实验。
+- [主理人议事厅](https://sxcomlee.github.io/portfolio/demos/council/)：4 大 Skill 个人决策与边界工作台（案情厘清 / 三席权衡 / 边界话术 / 复盘立规 + 安全红线）。
 
 [江山时序 · 3D 山河](https://sxcomlee.github.io/portfolio/detail/terrain/) 记录了我为开源历史地图开发三维视角和路线选段的过程。这是基于 [DeanChensj / 江山时序](https://github.com/DeanChensj/jiangshan-map) 开发的非官方衍生版，三维提案未合入上游。地图部分按 [GPL v3](demos/terrain/LICENSE.txt) 发布，另见[数据来源及修改说明](demos/terrain/NOTICE.txt)和[此版本源码](demos/terrain/terrain-source.zip)。
 
-这个仓库存放 GitHub Pages 直接提供的静态文件。页面基于 [Rico Portfolio](https://github.com/ricocc/public-portfolio-site) 制作，模板许可见 [LICENSE.txt](LICENSE.txt)。另见 [筛选组件声明](plugins/NOTICE.txt)、[旅行模板许可](cases/luyou-license.txt)、[旅行图片署名](cases/photos.json) 和 [第三方声明](demos/travel/THIRD_PARTY.txt)。
+这个仓库存放 GitHub Pages 直接提供的静态文件。页面基于 [Rico Portfolio](https://github.com/ricocc/public-portfolio-site) 制作，模板许可见 [LICENSE.txt](LICENSE.txt)。另见 [组件声明](plugins/NOTICE.txt)、[旅行模板许可](cases/luyou-license.txt)、[旅行图片署名](cases/photos.json) 和 [第三方声明](demos/travel/THIRD_PARTY.txt)。

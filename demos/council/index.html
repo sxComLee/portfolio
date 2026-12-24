@@ -3,59 +3,152 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>主理人议事厅 · 决策练习</title>
+    <title>主理人议事厅 · 4-Skill 个人议事与边界工作台</title>
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        var dark = t ? t === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('theme-dark');
+      })();
+    </script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <main><a style="font:14px system-ui;color:#405649;text-decoration:none;display:block;margin-bottom:28px" href="../../detail/council/index.html">← 返回项目介绍</a>
-      <p class="eyebrow">PERSONAL GOVERNANCE · V1</p>
-      <h1>主理人议事厅</h1>
-      <p class="intro">把一件真实的烦心事，变成你能负责的下一步。</p>
-
-      <section class="composer" aria-labelledby="case-title">
-        <div class="section-heading">
-          <h2 id="case-title">现在要处理什么？</h2>
-          <span>本地规则 · 输入只在本页处理</span>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="nav-link" href="../../index.html">← 作品集</a>
+        <div class="brand-center">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <strong>主理人议事厅</strong>
+          <span class="brand-sub">4-Skill 决策与边界工作台</span>
         </div>
-        <textarea id="caseInput" maxlength="800" placeholder="例如：领导让我负责项目，但关键数据和预算审批都在别人手里，结果却算我的。"></textarea>
-        <div class="actions">
-          <button id="analyzeButton" type="button">开始议事</button>
-          <button id="exampleButton" class="quiet" type="button">填入示例</button>
+        <div class="topbar-actions">
+          <button id="rulebookToggle" class="pill-btn" type="button" aria-expanded="false">
+            个人规则库 <span id="rulebookCount" class="count-badge">0</span>
+          </button>
+          <a class="nav-link" href="../../detail/council/index.html">项目复盘 ↗</a>
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="切换深色模式" title="切换深色/浅色主题">
+            <span class="theme-sun" aria-hidden="true">☀</span>
+            <span class="theme-moon" aria-hidden="true">☾</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">PERSONAL GOVERNANCE · 4-SKILL AGENT WORKBENCH</p>
+        <h1>把一件真实的烦心事，变成你能负责的下一步</h1>
+        <p class="intro">
+          不替你拍板，也不给空泛鸡汤。先过<strong>安全边界</strong>，再按局面路由至<strong>案情厘清</strong>、<strong>决策议事</strong>、<strong>边界沟通</strong>或<strong>复盘立规</strong>，输出可核对、可复制、可沉淀的结构化交付物。
+        </p>
+
+        <div class="pipeline" role="list" aria-label="Agent 路由管线">
+          <div class="pipe-step" data-pipe="safety-first" role="listitem">
+            <span class="pipe-code">00</span>
+            <div><strong>安全优先</strong><small>危机/法务/医疗红线</small></div>
+          </div>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <div class="pipe-step" data-pipe="case-diagnosis" role="listitem">
+            <span class="pipe-code">01</span>
+            <div><strong>案情厘清</strong><small>事实/感受/推论拆解</small></div>
+          </div>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <div class="pipe-step" data-pipe="decision-council" role="listitem">
+            <span class="pipe-code">02</span>
+            <div><strong>决策议事</strong><small>三席视角 + A/B/C 权衡</small></div>
+          </div>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <div class="pipe-step" data-pipe="boundary-dialogue" role="listitem">
+            <span class="pipe-code">03</span>
+            <div><strong>边界沟通</strong><small>双语气话术 + 兜底回复</small></div>
+          </div>
+          <span class="pipe-arrow" aria-hidden="true">→</span>
+          <div class="pipe-step" data-pipe="review-and-rules" role="listitem">
+            <span class="pipe-code">04</span>
+            <div><strong>复盘立规</strong><small>模式归因 + 个人规则卡</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="composer card" aria-labelledby="case-title">
+        <div class="composer-head">
+          <div>
+            <h2 id="case-title">现在要处理什么局面？</h2>
+            <p class="muted">直接输入你的真实处境，或任选下方 9 个实测情境用例（含安全边界测试）。</p>
+          </div>
+          <span class="local-tag">本地推理引擎 · 输入仅在本页处理</span>
+        </div>
+
+        <div class="preset-bar">
+          <div class="preset-group-label">9 个真实情境评测用例（来自 evaluation-cases.json）</div>
+          <div id="presetList" class="preset-grid" role="group" aria-label="评测用例快捷入口"></div>
+        </div>
+
+        <div class="input-wrap">
+          <textarea
+            id="caseInput"
+            maxlength="1000"
+            placeholder="例如：领导让我负责项目，但关键数据和预算审批都在别人手里，结果却算我的。我怕问多了显得不配合。&#10;（也支持输入拖欠工资、工作机会二选一、拒绝同事甩锅、沟通复盘等任意真实困扰）"
+          ></textarea>
+          <div class="composer-foot">
+            <div id="liveSignal" class="live-signal" aria-live="polite">
+              等待输入 · 支持快捷键 ⌘/Ctrl + Enter 开始议事
+            </div>
+            <div class="actions">
+              <button id="clearButton" class="btn ghost" type="button">清空</button>
+              <button id="analyzeButton" class="btn primary" type="button">开始议事 →</button>
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="board" class="board hidden" aria-live="polite">
-        <div class="board-heading">
-          <div>
-            <p class="eyebrow">CASE CARD</p>
-            <h2>案情卡</h2>
+        <div class="board-header card">
+          <div class="board-meta">
+            <div class="badge-row">
+              <span id="skillBadge" class="skill-badge"></span>
+              <span id="caseTag" class="case-tag hidden"></span>
+              <span id="signalTag" class="signal-tag"></span>
+            </div>
+            <h2 id="boardTitle"></h2>
+            <p id="boardReason" class="board-reason"></p>
           </div>
-          <span id="flowBadge" class="badge"></span>
+          <div id="skillSwitcher" class="skill-switcher" role="tablist" aria-label="切换分析视角">
+            <button type="button" role="tab" data-switch="case-diagnosis">案情厘清</button>
+            <button type="button" role="tab" data-switch="decision-council">决策议事</button>
+            <button type="button" role="tab" data-switch="boundary-dialogue">边界沟通</button>
+            <button type="button" role="tab" data-switch="review-and-rules">复盘立规</button>
+          </div>
         </div>
-        <div class="grid">
-          <article><h3>我听到的事实</h3><p id="facts"></p></article>
-          <article><h3>先守住什么</h3><p id="boundary"></p></article>
-          <article><h3>还需要确认</h3><p id="unknown"></p></article>
-          <article><h3>最小下一步</h3><p id="next"></p></article>
-        </div>
-        <article class="council">
-          <h3>议事席</h3>
-          <div id="council"></div>
-        </article>
-        <div class="choice">
-          <label for="choice">由你决定：你愿意先试哪一步？</label>
-          <select id="choice">
-            <option value="">先不选，继续补充事实</option>
-            <option value="A">A. 先确认权限、优先级或规则</option>
-            <option value="B">B. 提出明确请求或边界</option>
-            <option value="C">C. 先做一次小范围、可复盘的尝试</option>
-          </select>
-          <p id="choiceNote" class="choice-note"></p>
-        </div>
+
+        <div id="skillStage" class="skill-stage"></div>
       </section>
 
-      <footer>这不是医疗、法律、投资或紧急救援服务。遇到即时危险，请优先联系当地紧急服务和可信任的人。</footer>
+      <section id="rulebookPanel" class="rulebook-panel card hidden" aria-labelledby="rulebook-heading">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">PERSONAL RULEBOOK · LOCALSTORAGE</p>
+            <h2 id="rulebook-heading">我的本地个人规则库</h2>
+          </div>
+          <div class="actions">
+            <button id="exportRulesBtn" class="btn ghost small" type="button">复制全部 (Markdown)</button>
+            <button id="closeRulebookBtn" class="btn ghost small" type="button">收起</button>
+          </div>
+        </div>
+        <p class="muted">仅在你主动点击「存入规则库」时保存于本机浏览器，不默认建立长期画像，随时可删改。</p>
+        <div id="rulebookList" class="rulebook-list"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          <strong>能力边界说明</strong>：主理人议事厅用于训练清晰判断与边界沟通，<strong>不是</strong>医疗诊断、法律意见、投资建议或紧急危机干预服务。如遇即时人身危险，请立即联系当地紧急服务或身旁可信任的人。
+        </p>
+      </footer>
     </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script defer src="./app.js"></script>
   </body>
 </html>

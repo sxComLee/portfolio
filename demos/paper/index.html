@@ -1,38 +1,336 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' file: 'unsafe-inline'">
-<title>纸序 · 公众号排版工作室</title>
-<link rel="stylesheet" href="studio.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src https:; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' file: 'unsafe-inline'">
+  <title>纸序 · 公众号排版工作室</title>
+  <link rel="stylesheet" href="studio.css">
 </head>
 <body>
-<header>
- <a href="../../index.html">← 作品集</a><h1>纸序 <span>公众号排版工作室</span></h1><a href="../../detail/paper/index.html">项目复盘 ↗</a>
-</header>
-<main>
-<section id="editor">
- <div class="bar"><h2>写作</h2><div><button id="sample">载入示例</button><button id="clear">清空</button></div></div>
- <label for="title">文章标题</label>
- <input id="title" maxlength="90" placeholder="写个标题">
- <div class="bar textbar"><label for="body">正文</label><span id="count"></span></div>
- <div class="tools"><button id="section">＋ 小标题</button><button id="bold"><b>B</b> 加粗</button><button id="quote">❝ 引用</button><button id="add">▧ 插入图片</button></div>
- <textarea id="body" maxlength="35000" placeholder="在这里粘贴正文，换行分段。用 # 写小标题，用 > 添加引用。"></textarea>
- <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
- <div class="tip">点击预览中的图片即可替换。正文和图片只在当前页面处理，刷新后清空。</div>
- <div class="controls">
- <label>主题<select id="theme"></select></label>
- <label>版式<select id="layout"><option>主题特写</option><option>分步手册</option><option>卡片折页</option></select></label>
- <label>字号<select id="size"><option>15</option><option selected>16</option><option>17</option><option>18</option></select></label>
- </div>
- <div id="swatches"></div>
-</section>
-<section id="board">
- <div class="bar"><h2>手机预览</h2><div><button id="save">导出 HTML</button><button class="primary" id="copy">复制图文</button></div></div>
- <div id="scroll"><article id="paper"></article></div>
- <p class="tip">粘贴到公众号后请核对格式和配图，部分编辑器会过滤本地图片。</p>
-</section>
-</main>
-<div id="message" role="status"></div>
-<script src="themes.js"></script><script src="studio.js"></script>
-</body></html>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="nav-link" href="../../index.html">← 作品集</a>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">≋</span>
+        <h1>纸序 <span>公众号排版工作室</span></h1>
+      </div>
+      <div class="sample-pills" id="samplePills" role="group" aria-label="切换示例稿件"></div>
+    </div>
+    <div class="topbar-right">
+      <div class="history-btns">
+        <button type="button" id="undoBtn" class="icon-btn" title="撤回 (⌘Z)" disabled>↶</button>
+        <button type="button" id="redoBtn" class="icon-btn" title="重做 (⇧⌘Z)" disabled>↷</button>
+      </div>
+      <button type="button" id="preflightBadge" class="compat-pill" title="查看微信兼容性预检">微信兼容 ✓</button>
+      <button type="button" id="pasteTestBtn" class="soft-btn">试粘贴</button>
+      <button type="button" id="copyTitleBtn" class="soft-btn">复制标题</button>
+      <button type="button" id="exportHtmlBtn" class="soft-btn">导出 HTML</button>
+      <button type="button" id="copyArticleBtn" class="primary-btn">复制图文 ↗</button>
+      <button type="button" id="apiSettingsBtn" class="icon-btn" title="BYOK 模型 API 设置">⚙ API</button>
+      <button type="button" id="themeToggleBtn" class="icon-btn" title="切换工作台深浅色" aria-label="切换深浅色">◐</button>
+      <a class="nav-link" href="../../detail/paper/index.html">项目复盘 ↗</a>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" id="mobileTabs" aria-label="切换工作区">
+    <button type="button" data-pane="rail" aria-pressed="false">素材与主题</button>
+    <button type="button" data-pane="stage" aria-pressed="true">手机画布</button>
+    <button type="button" data-pane="inspector" aria-pressed="false">属性 / 批注</button>
+  </nav>
+
+  <main class="workspace" data-mobile-pane="stage">
+    <!-- LEFT PANE: Outline, Block/SVG Palette, Image Library & 22 Themes -->
+    <aside class="pane rail" id="paneRail">
+      <div class="pane-tabs" role="tablist" aria-label="左侧工具栏">
+        <button type="button" role="tab" data-rail="blocks" aria-selected="true">积木与大纲</button>
+        <button type="button" role="tab" data-rail="images" aria-selected="false">图片库</button>
+        <button type="button" role="tab" data-rail="themes" aria-selected="false">主题版式</button>
+      </div>
+
+      <!-- Rail Tab 1: Blocks & Outline -->
+      <div class="rail-body" data-rail-panel="blocks">
+        <div class="meta-box">
+          <label class="field">
+            <span>文章标题</span>
+            <input id="titleInput" maxlength="90" placeholder="输入推文标题">
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>刊头栏目 / 眉题</span>
+              <input id="subjectInput" maxlength="40" placeholder="如：冬日特刊">
+            </label>
+            <label class="field">
+              <span>作者 / 公众号名</span>
+              <input id="authorInput" maxlength="30" placeholder="纸序生活志">
+            </label>
+          </div>
+          <label class="field">
+            <span>副标题 / 导语</span>
+            <input id="subtitleInput" maxlength="90" placeholder="显示在 SVG 刊头下方">
+          </label>
+        </div>
+
+        <div class="section-bar">
+          <h3>插入排版与 SVG 积木</h3>
+          <button type="button" id="openImportBtn" class="mini-link">导入原稿</button>
+        </div>
+        <div class="palette-grid" id="blockPalette">
+          <button type="button" data-add="heading"><b>#</b> 小标题</button>
+          <button type="button" data-add="paragraph"><b>¶</b> 正文段落</button>
+          <button type="button" data-add="quote"><b>❝</b> 引用块</button>
+          <button type="button" data-add="list"><b>≡</b> 编号清单</button>
+          <button type="button" data-add="image"><b>▧</b> 单图插图</button>
+          <button type="button" data-add="diptych"><b>◫</b> 双图并排</button>
+          <button type="button" data-add="svg-banner" class="svg-chip"><b>✦</b> SVG 横幅</button>
+          <button type="button" data-add="svg-divider" class="svg-chip"><b>✧</b> SVG 分隔</button>
+          <button type="button" data-add="svg-quote" class="svg-chip"><b>◈</b> SVG 金句卡</button>
+          <button type="button" data-add="svg-stats" class="svg-chip"><b>▦</b> SVG 三栏图</button>
+          <button type="button" data-add="svg-reveal" class="svg-chip smil-chip"><b>⚡</b> 点击展开卡</button>
+          <button type="button" data-add="svg-lighthouse" class="svg-chip smil-chip"><b>☀</b> 愿望灯塔</button>
+        </div>
+
+        <div class="section-bar">
+          <h3>文章大纲 <small id="blockCountBadge"></small></h3>
+          <button type="button" id="clearDocBtn" class="mini-link">清空重来</button>
+        </div>
+        <div class="outline-list" id="outlineList"></div>
+      </div>
+
+      <!-- Rail Tab 2: Image Library -->
+      <div class="rail-body" data-rail-panel="images" hidden>
+        <div class="dropzone" id="imageDropzone">
+          <p><strong>上传本地图片</strong>，或直接拖拽 / 粘贴（⌘V）</p>
+          <small>自动按 JPEG 87 质量压缩（适配微信，≤ 6MB）</small>
+          <button type="button" id="uploadImageBtn" class="soft-btn">选择图片文件</button>
+          <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+
+        <div class="section-bar">
+          <h3>内置精选图库</h3>
+          <small>一键插入或替换选中图</small>
+        </div>
+        <div class="photo-grid" id="presetPhotoGrid"></div>
+
+        <div class="section-bar" id="uploadedSectionHeader" hidden>
+          <h3>本次上传 <small id="uploadedCount"></small></h3>
+        </div>
+        <div class="photo-grid" id="uploadedPhotoGrid"></div>
+      </div>
+
+      <!-- Rail Tab 3: Themes & Layout -->
+      <div class="rail-body" data-rail-panel="themes" hidden>
+        <div class="section-bar">
+          <h3>SVG 刊头版式</h3>
+          <label class="toggle-inline"><input type="checkbox" id="showCoverToggle" checked> 显示刊头</label>
+        </div>
+        <div class="cover-choices" id="coverLayoutChoices">
+          <button type="button" data-cover="0">主题特写</button>
+          <button type="button" data-cover="1">分步手册</button>
+          <button type="button" data-cover="2">互动折页</button>
+          <button type="button" data-cover="3">雪景插画</button>
+        </div>
+
+        <div class="section-bar">
+          <h3>字号与行距</h3>
+        </div>
+        <div class="typo-controls">
+          <label class="field">
+            <span>正文字号</span>
+            <select id="fontSizeSelect">
+              <option value="15">15 px</option>
+              <option value="16" selected>16 px</option>
+              <option value="17">17 px</option>
+              <option value="18">18 px</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>行距</span>
+            <select id="lineHeightSelect">
+              <option value="1.75">1.75 紧凑</option>
+              <option value="1.88" selected>1.88 舒适</option>
+              <option value="2.0">2.00 舒朗</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>自定义强调色</span>
+            <div class="color-row">
+              <input type="color" id="accentColorInput" value="#efba76">
+              <button type="button" id="resetAccentBtn" class="mini-link">还原</button>
+            </div>
+          </label>
+        </div>
+
+        <div class="section-bar">
+          <h3>全部 22 套视觉主题</h3>
+          <small id="activeThemeName"></small>
+        </div>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+    </aside>
+
+    <!-- CENTER PANE: Interactive Phone Preview Canvas -->
+    <section class="pane stage" id="paneStage">
+      <div class="stage-bar">
+        <div class="stage-bar-left">
+          <div class="width-group" id="widthGroup" role="group" aria-label="手机视口宽度">
+            <button type="button" data-width="375" aria-pressed="false">375</button>
+            <button type="button" data-width="390" aria-pressed="true">390</button>
+            <button type="button" data-width="430" aria-pressed="false">430</button>
+          </div>
+          <span class="stage-stat" id="wordCountStat">0 字</span>
+        </div>
+        <div class="stage-bar-right">
+          <button type="button" id="replaySmilBtn" class="stage-chip" title="重播所有 SMIL 点击动效">↻ 重播动效</button>
+          <button type="button" id="togglePinsBtn" class="stage-chip" aria-pressed="true">✦ 批注气泡</button>
+        </div>
+      </div>
+
+      <div class="stage-scroll" id="stageScroll">
+        <div class="phone-shell" id="phoneShell" style="width:390px">
+          <div class="wechat-chrome">
+            <span class="chrome-dot"></span>
+            <span class="chrome-title" id="chromeTitle">纸序生活志</span>
+            <span class="chrome-dots">•••</span>
+          </div>
+          <div class="wechat-meta">
+            <h2 id="canvasMetaTitle"></h2>
+            <p><span id="canvasMetaAuthor"></span> · <span id="canvasMetaDate"></span></p>
+          </div>
+          <article id="paperCanvas" class="paper-canvas" aria-label="公众号图文预览画布"></article>
+        </div>
+        <p class="stage-hint">提示：点击任意区块可编辑属性；划选正文文字或点右上「+ 批注」即可发起 Codex 式批注修订；SMIL 互动块可直接点击体验。</p>
+      </div>
+
+      <!-- Floating selection toolbar for Codex inline commenting -->
+      <div id="selectionPopover" class="selection-popover" hidden>
+        <button type="button" id="annotateSelectionBtn">✦ 批注选中文字</button>
+        <button type="button" id="boldSelectionBtn"><b>B</b> 加粗</button>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: Tabbed Inspector (Block Properties + Codex Inline Annotations & Diff) -->
+    <aside class="pane inspector" id="paneInspector">
+      <div class="pane-tabs" role="tablist" aria-label="右侧检视面板">
+        <button type="button" role="tab" data-inspector="props" aria-selected="false">块属性编辑</button>
+        <button type="button" role="tab" data-inspector="annotations" aria-selected="true">
+          Codex 批注 <span class="tab-count" id="openAnnotationCount">0</span>
+        </button>
+      </div>
+
+      <!-- Inspector Tab 1: Block / Image / SVG Editor -->
+      <div class="inspector-body" data-inspector-panel="props" hidden>
+        <div id="propsContainer"></div>
+      </div>
+
+      <!-- Inspector Tab 2: Codex-Style Inline Annotation & Diff Revision Panel -->
+      <div class="inspector-body" data-inspector-panel="annotations">
+        <div class="codex-bar">
+          <button type="button" id="engineModePill" class="engine-pill" title="点击配置可选 BYOK API">
+            <span class="dot"></span>
+            <span id="engineModeLabel">本地修订引擎 · 零配置</span>
+          </button>
+          <button type="button" id="applyAllBtn" class="mini-primary" hidden>全部应用</button>
+        </div>
+
+        <form class="composer" id="annotationForm">
+          <div class="composer-anchor" id="composerAnchor">请先在画布点击或划选一个区块</div>
+          <div class="quick-intents" id="quickIntents"></div>
+          <textarea id="annotationInput" rows="2" maxlength="500" placeholder="输入修改意见，例如：语气再克制一点 / 改成 SVG 金句卡 / 改为错落双图…"></textarea>
+          <div class="composer-foot">
+            <button type="button" id="demoFlowBtn" class="mini-link">载入批注示例</button>
+            <button type="submit" id="submitAnnotationBtn" class="primary-btn small">生成修订 Diff ↗</button>
+          </div>
+        </form>
+
+        <div class="thread-filter" role="group" aria-label="筛选批注状态">
+          <button type="button" data-filter="open" aria-pressed="true">待处理 <span id="openCountSub">0</span></button>
+          <button type="button" data-filter="resolved" aria-pressed="false">已处理 <span id="resolvedCountSub">0</span></button>
+          <button type="button" data-filter="all" aria-pressed="false">全部</button>
+        </div>
+
+        <div class="thread-list" id="annotationList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal: WeChat Paste Sandbox & Pre-flight Check -->
+  <dialog id="pasteDialog" class="modal">
+    <div class="modal-head">
+      <h2 id="pasteDialogTitle">微信导出与本机试粘贴</h2>
+      <button type="button" class="close-btn" data-close="pasteDialog" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="preflightList" class="preflight-list"></div>
+      <div class="paste-actions">
+        <button type="button" id="modalCopyBodyBtn" class="primary-btn small">复制公众号正文</button>
+        <button type="button" id="modalCopyTitleBtn" class="soft-btn">只复制标题</button>
+        <a class="soft-btn" href="https://mp.weixin.qq.com/" target="_blank" rel="noopener noreferrer">打开微信公众平台 ↗</a>
+      </div>
+      <p class="modal-tip">在下方空白区域按 ⌘V / Ctrl+V 实测粘贴结果（验证排版与 SMIL 点击动效是否完整保留）：</p>
+      <iframe id="pasteSandboxFrame" class="paste-frame" title="本机富文本试粘贴区" sandbox="allow-same-origin"></iframe>
+      <details id="assetDownloadDetails" class="asset-downloads">
+        <summary>下载本文配图原件（若微信草稿需要补传本地图片）</summary>
+        <div id="assetDownloadList" class="download-links"></div>
+      </details>
+    </div>
+  </dialog>
+
+  <!-- Modal: Bulk Import Markdown / Text -->
+  <dialog id="importDialog" class="modal">
+    <div class="modal-head">
+      <h2>批量导入原稿</h2>
+      <button type="button" class="close-btn" data-close="importDialog" aria-label="关闭">×</button>
+    </div>
+    <form class="modal-body" id="importForm">
+      <p class="modal-tip">支持粘贴纯文本或 Markdown（<code># 小标题</code>、<code>&gt; 引用</code>、<code>- 清单</code>、<code>**加粗**</code>），自动拆分为可批注、可拖拽的独立积木。</p>
+      <textarea id="importTextarea" rows="10" placeholder="# 第一章&#10;粘贴你的正文段落…&#10;&#10;&gt; 一句值得单独高亮的引用。"></textarea>
+      <div class="modal-foot">
+        <label class="toggle-inline"><input type="checkbox" id="importAppendToggle"> 追加到文末（不勾选则替换正文）</label>
+        <button type="submit" class="primary-btn small">解析并排入画布</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Optional BYOK OpenAI-Compatible API Settings -->
+  <dialog id="apiDialog" class="modal">
+    <div class="modal-head">
+      <h2>BYOK 模型接口设置（可选）</h2>
+      <button type="button" class="close-btn" data-close="apiDialog" aria-label="关闭">×</button>
+    </div>
+    <form class="modal-body" id="apiForm">
+      <div class="privacy-callout">
+        <strong>隐私说明：</strong>本工作台完全运行在您的浏览器中。不填写 API Key 时默认使用内置「本地修订引擎」零配置体验；填写后请求将由浏览器<strong>直连</strong>您指定的接口地址，密钥绝不会上传至作品集服务器。
+      </div>
+      <label class="field">
+        <span>API Base URL（OpenAI 兼容格式）</span>
+        <input id="apiBaseInput" type="url" placeholder="https://api.openai.com/v1">
+      </label>
+      <label class="field">
+        <span>API Key</span>
+        <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk-...">
+      </label>
+      <label class="field">
+        <span>模型名称</span>
+        <input id="apiModelInput" placeholder="gpt-4o-mini">
+      </label>
+      <label class="toggle-inline">
+        <input type="checkbox" id="apiPersistSession"> 仅在当前标签页会话内暂存（sessionStorage，关闭标签页即清）
+      </label>
+      <div class="modal-foot">
+        <button type="button" id="apiClearBtn" class="soft-btn">清除并切回本地引擎</button>
+        <button type="submit" class="primary-btn small">保存配置</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="themes.js"></script>
+  <script src="svg-blocks.js"></script>
+  <script src="clipboard.js"></script>
+  <script src="revision-engine.js"></script>
+  <script src="samples.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

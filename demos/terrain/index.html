@@ -8,7 +8,7 @@
 <script>
 if(!new URLSearchParams(location.search).has("view")){
   const url=new URL(location.href);
-  for(const [k,v] of Object.entries({view:'3d',year:'-210',heightScale:'8'})){
+  for(const [k,v] of Object.entries({view:'3d',year:'-210',heightScale:'7'})){
     if(!url.searchParams.has(k))url.searchParams.set(k,v);
   }
   history.replaceState(null,'',url);
@@ -16,7 +16,7 @@ if(!new URLSearchParams(location.search).has("view")){
 </script>
 <style>
 #atlas-shell{height:calc(100vh - 32px)!important;height:calc(100dvh - 32px)!important}
-#lnk-dynasty-topic,#act-music,#act-music-next,.layer-chip:has(#chk-prefectures),.layer-chip:has(#chk-polities),.layer-chip:has(#chk-provinces),.layer-chip:has(#chk-prov-names),label:has(#terrain-quality),#act-more-menu{display:none!important}
+#lnk-dynasty-topic,#act-challenge,#act-music,#act-music-next,.layer-chip:has(#chk-prefectures),.layer-chip:has(#chk-polities),.layer-chip:has(#chk-provinces),.layer-chip:has(#chk-prov-names),label:has(#terrain-quality),#act-more-menu{display:none!important}
 #credits3d{display:flex;height:32px;box-sizing:border-box;gap:13px;align-items:center;background:#233e36;color:#f9efd9;font:12px system-ui;padding:0 14px;white-space:nowrap;overflow:auto}
 #credits3d a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 #credits3d span{margin-right:auto}
@@ -113,7 +113,7 @@ if(!new URLSearchParams(location.search).has("view")){
 
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="江山时序" />
+  <meta name="apple-mobile-web-app-title" content="3D 山河 · 江山时序衍生版" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <!-- Webfonts must not block rendering or hang sockets where Google Fonts is unreachable (e.g. Mainland China):
        system fonts in css/style.css show first, and js/app.js activates data-font-href after load. -->
@@ -125,6 +125,7 @@ if(!new URLSearchParams(location.search).has("view")){
 <body>
 <div id="credits3d">
 <a href="../../index.html" rel="noreferrer">← 作品集</a>
+<a href="../../detail/terrain/index.html" rel="noreferrer">项目复盘</a>
 <a id="upstream" href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noreferrer">江山时序 · 非官方</a>
 <span>李将 · 3D 山河　/　真实地形 · 路线示意 · 沿线点两处选段</span>
 <button id="go-road" type="button">秦直道</button><button id="go-ridge" type="button">秦岭山势</button>
@@ -552,8 +553,17 @@ function switchScene(ridge) {
  t.popup?.remove();
  t.selection=null;
  t.drawRoadSelection();
- t.map.jumpTo(ridge?{center:[107.65,33.7],zoom:8.5,bearing:18,pitch:64}:
-   {center:[108.83,35.54],zoom:innerWidth<650?6.95:7.65,pitch:53,bearing:-24});
+ const nextScale=ridge?6:7;
+ if(t.scale){
+   t.heightScale=nextScale;
+   t.scale.value=nextScale;
+   t.map.setTerrain({source:'elevation',exaggeration:nextScale});
+   const u=new URL(location.href);
+   u.searchParams.set('heightScale',String(nextScale));
+   history.replaceState(history.state,'',u);
+ }
+ t.map.jumpTo(ridge?{center:[108.35,33.82],zoom:innerWidth<650?7.6:8.15,bearing:6,pitch:55}:
+   {center:[108.83,35.54],zoom:innerWidth<650?6.95:7.65,pitch:52,bearing:-24});
 }
 document.getElementById('go-road').onclick=()=>switchScene(false);
 document.getElementById('go-ridge').onclick=()=>switchScene(true);

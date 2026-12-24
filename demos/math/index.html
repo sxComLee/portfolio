@@ -1,27 +1,178 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>甲种本 · 集合实验室</title><link rel="stylesheet" href="../lab.css">
-<style>
-.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
-svg{display:block;width:100%;margin:8px auto 12px}
-svg text{fill:#172947;font:600 15px system-ui}#areas path{fill:#f0f3fa;stroke:#36559e;stroke-width:1.5}#areas path.lit{fill:#b7cef9}
-form{display:flex;margin:12px 0;gap:12px}form button{flex-shrink:0}#quiz{margin-top:8px}#answer{color:#254cac}#elements{font-size:13px;text-align:center}
-@media(max-width:740px){.grid{grid-template-columns:1fr;gap:0}}
-</style></head>
-<body>
-<header><a href="../../index.html">← 作品集</a><a href="../../detail/math/index.html">项目复盘 ↗</a></header>
-<main><small>代数　 /　自编互动练习</small><h1>两个集合，三块区域</h1><p>改写 A 和 B，观察蓝色区域。集合里的重复元素只算一次。</p>
-<div class="grid">
-<section><h2>输入元素</h2><p>用逗号或空格分开，留空代表空集。</p>
-<label for="a">集合 A</label><input id="a" value="1, 2, 3, 4" maxlength="100">
-<label for="b">集合 B</label><input id="b" value="3, 4, 5, 6" maxlength="100">
-<nav><button id="shuffle">随机出题</button><button id="swap">交换 A 和 B</button></nav></section>
-<section><h2>选择运算</h2><nav id="ops"><button>交集 ∩</button><button>并集 ∪</button><button>差集 A − B</button></nav>
-<svg viewBox="0 0 400 200" role="img" aria-label="文氏图，蓝色表示选中区域">
-<g id="areas"><path d="M200 30.6 A88 88 0 1 0 200 169.4 A88 88 0 0 1 200 30.6"/>
-<path d="M200 30.6 A88 88 0 0 0 200 169.4 A88 88 0 0 0 200 30.6"/>
-<path d="M200 30.6 A88 88 0 1 1 200 169.4 A88 88 0 0 0 200 30.6"/></g>
-<g text-anchor="middle"><text x="95" y="61">A</text><text x="305" y="61">B</text><text x="110" y="106"></text><text x="200" y="106"></text><text x="290" y="106"></text></g>
-</svg><p id="result" aria-live="polite"></p><p id="explain"></p></section></div>
-<section><h2>换个角度想一想</h2><p id="quiz"></p><form><input type="number" min="0" step="1" required aria-label="元素个数" placeholder="输入元素个数"><button class="primary">检查答案</button></form><p id="answer" role="status"></p></section>
-</main><script src="sets.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f0e6" />
+  <title>甲种本 · 交互教材平台</title>
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('theme-dark', dark);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="textbook.css" />
+</head>
+<body class="page-textbook">
+  <header class="site-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="nav-back" href="../../index.html">← 作品集</a>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <div class="brand-group">
+          <span class="brand-mark" aria-hidden="true">甲</span>
+          <div class="brand-copy">
+            <strong>甲种本 · 交互教材</strong>
+            <small>12 册理科经典体系 · 三栏联动精读</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center" role="tablist" aria-label="精选交互样章快速切换" id="lesson-tabs"></div>
+
+      <div class="topbar-right">
+        <button class="shelf-toggle" type="button" id="shelf-toggle" aria-expanded="false" aria-controls="bookshelf-drawer">
+          <span class="shelf-icon" aria-hidden="true">▤</span>
+          <span>12 册书架</span>
+          <span class="shelf-badge">4 节可学</span>
+        </button>
+        <a class="nav-link" href="../../detail/math/index.html">项目复盘 ↗</a>
+        <button class="theme-btn" type="button" id="theme-toggle" aria-label="切换暖纸或墨夜模式" aria-pressed="false">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="theme-label">墨夜</span>
+        </button>
+      </div>
+    </div>
+
+    <section class="bookshelf-drawer" id="bookshelf-drawer" hidden aria-label="甲种本 12 册书架与课程体系">
+      <div class="bookshelf-inner">
+        <header class="bookshelf-head">
+          <div>
+            <div class="eyebrow">12-BOOK CURRICULUM SHELF</div>
+            <h2>甲种本 12 册理科教材体系</h2>
+            <p>按「书 → 章 → 节」统一结构化建库。高亮卡片已开放完整三栏交互精读与可视化实验，其余分册可展开浏览章节大纲。</p>
+          </div>
+          <div class="bookshelf-head-actions">
+            <div class="subject-filters" role="group" aria-label="按学科筛选" id="shelf-filters">
+              <button type="button" data-subject="all" aria-pressed="true">全部 12 册</button>
+              <button type="button" data-subject="math" aria-pressed="false">数学 6 册</button>
+              <button type="button" data-subject="physics" aria-pressed="false">物理 3 册</button>
+              <button type="button" data-subject="chemistry" aria-pressed="false">化学 3 册</button>
+            </div>
+            <button class="icon-close" type="button" id="shelf-close" aria-label="关闭书架">✕</button>
+          </div>
+        </header>
+        <div class="bookshelf-grid" id="bookshelf-grid"></div>
+        <aside class="syllabus-preview" id="syllabus-preview" hidden></aside>
+      </div>
+    </section>
+  </header>
+
+  <section class="lesson-banner">
+    <nav class="breadcrumbs" id="breadcrumbs" aria-label="当前位置"></nav>
+    <div class="study-topbar">
+      <div class="study-topbar-copy">
+        <p class="page-kicker" id="lesson-kicker"></p>
+        <h1 id="lesson-title"></h1>
+        <p class="study-topbar-goal" id="lesson-goal"></p>
+      </div>
+      <div class="study-topbar-meta" id="lesson-meta"></div>
+    </div>
+  </section>
+
+  <div class="mobile-study-bar" aria-label="移动端快速切换">
+    <button type="button" id="mobile-rail-btn">☰ 学习目录</button>
+    <button type="button" id="mobile-lab-btn">✦ 打开交互实验</button>
+  </div>
+
+  <main class="study-shell" id="study-shell" data-learning-rail-collapsed="false">
+    <aside class="study-learning-rail" id="learning-rail" data-learning-rail data-learning-rail-collapsed="false" aria-label="本节学习导航">
+      <header class="learning-rail-header">
+        <button class="learning-rail-toggle" type="button" id="rail-toggle" aria-expanded="true" aria-label="折叠或展开学习导航">
+          <span class="rail-toggle-icon" aria-hidden="true">≡</span>
+          <span class="rail-toggle-label">收起导航</span>
+        </button>
+        <div class="learning-rail-copy">
+          <div class="eyebrow">学习主线</div>
+          <h2 id="rail-heading">6 段主线</h2>
+        </div>
+      </header>
+      <div class="rail-progress" aria-label="本节阅读进度">
+        <div class="rail-progress-row">
+          <span>阅读进度</span>
+          <strong id="rail-progress-text">1 / 6</strong>
+        </div>
+        <div class="rail-progress-track"><span class="rail-progress-fill" id="rail-progress-fill"></span></div>
+      </div>
+      <div class="study-nav-list" id="rail-nav-list"></div>
+    </aside>
+
+    <section class="study-flow-column" id="study-flow" aria-label="教材主线精读区">
+      <div class="study-panel">
+        <header class="study-panel-header">
+          <div>
+            <div class="eyebrow">教材主线精读</div>
+            <h2 id="flow-heading">左目录、中精读、右图解联动</h2>
+          </div>
+          <p>滚动阅读或点击任意段落标题，右侧视觉结构与交互实验室同步切换。</p>
+        </header>
+        <div class="study-card-stack" id="study-card-stack"></div>
+      </div>
+
+      <nav class="page-nav" id="lesson-page-nav" aria-label="课间导航"></nav>
+    </section>
+
+    <aside class="study-context-column" id="study-context" aria-label="视觉联动与交互实验室">
+      <div class="study-context-sticky">
+        <section class="context-card visual-card">
+          <header class="context-card-head">
+            <div>
+              <div class="eyebrow" id="visual-eyebrow">视觉联动</div>
+              <h2 id="visual-title">当前段结构图解</h2>
+            </div>
+            <button class="focus-trigger" type="button" data-focus-open="visual">单独观察 ⤢</button>
+          </header>
+          <p class="context-caption" id="visual-caption"></p>
+          <div class="visual-stage" id="visual-stage"></div>
+        </section>
+
+        <section class="context-card lab-card">
+          <header class="context-card-head">
+            <div>
+              <div class="eyebrow" id="lab-eyebrow">交互实验室</div>
+              <h2 id="lab-title">动手调节参数</h2>
+            </div>
+            <button class="focus-trigger" type="button" data-focus-open="lab">单独观察 ⤢</button>
+          </header>
+          <p class="context-caption" id="lab-caption"></p>
+          <div class="lab-stage" id="lab-stage"></div>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <section class="focus-modal" id="focus-modal" hidden role="dialog" aria-modal="true" aria-labelledby="focus-modal-title">
+    <div class="focus-modal-backdrop" data-focus-close></div>
+    <div class="focus-modal-card">
+      <header class="focus-modal-header">
+        <div>
+          <div class="eyebrow" id="focus-modal-eyebrow">单独观察 · 全屏实验台</div>
+          <h2 id="focus-modal-title">交互实验室</h2>
+          <p id="focus-modal-caption">拖动控件或切换模式，专注观察数学结构与物理规律的实时变化。</p>
+        </div>
+        <button class="focus-modal-close" type="button" data-focus-close aria-label="关闭单独观察">关闭 ✕</button>
+      </header>
+      <div class="focus-modal-stage" id="focus-modal-stage"></div>
+    </div>
+  </section>
+
+  <div class="rail-backdrop" id="rail-backdrop" hidden></div>
+
+  <script src="catalog.js"></script>
+  <script src="labs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

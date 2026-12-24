@@ -1,79 +1,249 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14141f">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>浮生新戏 · 不存在的夜车</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#13121d">
+<title>浮生新戏 · AI 派对导演台</title>
 <link rel="stylesheet" href="night.css">
 </head>
 <body>
-<header><a href="../../index.html">← 作品集</a><strong>浮生新戏</strong><a href="concept.html">最初的构想 ↗</a></header>
-<main>
-<section class="poster">
-  <div class="topline"><span>FUSHENG NEW PLAY</span><span>VOL. 01</span></div>
-  <h1>不存在的<br><em>夜车</em></h1>
-  <svg viewBox="0 0 560 585" role="img" aria-label="一列暖黄色灯光的夜车在山间驶向月亮">
-    <defs>
-      <linearGradient id="moon" x1="0" y1="0" x2="0.4" y2="1"><stop stop-color="#ffe1ab"/><stop offset="1" stop-color="#de6146"/></linearGradient>
-      <radialGradient id="aura"><stop stop-color="#ec784f" stop-opacity=".55"/><stop offset="1" stop-color="#d56646" stop-opacity="0"/></radialGradient>
-      <linearGradient id="train" x2=".2" y2="1"><stop stop-color="#bb5441"/><stop offset="1" stop-color="#421e31"/></linearGradient>
-      <pattern id="windows" width="29" height="69" patternUnits="userSpaceOnUse"><rect width="19" height="30" x="4" y="7" rx="3" fill="#efb467"/><path d="M5 10H22" stroke="#fff0b7" stroke-width="3"/></pattern>
-      <pattern id="stars" width="114" height="131" patternUnits="userSpaceOnUse"><g fill="#ffe4ac"><circle cx="9" cy="13" r=".7"/><circle cx="75" cy="62" r="1.2"/><circle cx="29" cy="105" r="1"/><circle cx="94" cy="97" r=".6"/></g></pattern>
-    </defs>
-    <rect width="560" height="400" fill="url(#stars)"/>
-    <circle cx="402" cy="206" r="234" fill="url(#aura)"/>
-    <g stroke="#ecbc84" stroke-width=".9" opacity=".38" fill="none"><circle cx="402" cy="206" r="183"/><circle cx="402" cy="206" r="149"/><path d="M20 341L560 73"/></g>
-    <circle cx="402" cy="206" r="116" fill="url(#moon)"/>
-    <g fill="#ffeab5"><path d="M245 170l3 14 14 3-14 3-3 14-3-14-14-3 14-3z"/><circle cx="464" cy="70" r="3.4"/><circle cx="338" cy="34" r="3"/></g>
-    <path d="M0 346L116 291 160 310 241 260 275 271 362 226 384 239 428 208 476 233 540 199 560 208V580H0" fill="#94494a"/>
-    <path d="M0 296L75 257 218 331 285 307 361 266 410 276 506 229 560 255V585H0" fill="#573347"/>
-    <path d="M0 344L130 321 251 383 347 317 416 342 514 280 560 300V585H0" fill="#2c2238"/>
-    <g transform="translate(0 304) rotate(10)"><path fill="#130f21" d="M-8 52L391 52Q420 52 432 99L-5 109Z"/>
-    <path d="M-8 35H388Q408 35 411 56L416 88Q417 108 395 110H-8" fill="url(#train)"/>
-    <path fill="#1c1827" d="M-8 39V29H390Q415 29 417 58L421 100H403L395 48Q393 39 372 39Z"/>
-    <rect x="-5" y="45" width="359" height="54" fill="#251931"/>
-    <rect x="-4" y="49" width="352" height="42" fill="url(#windows)" transform="translate(0 -21)"/>
-    <rect x="365" y="52" width="29" height="29" rx="5" fill="#ffd487"/><path d="M-4 94H398" stroke="#fbb86b" stroke-width="3"/>
-    <circle cx="414" cy="85" r="8" fill="#ffedba"/></g>
-    <path d="M0 414L416 493 560 480V585H0" fill="#141321"/>
-    <path d="M0 414Q318 481 560 494" fill="none" stroke="#f6b17b" stroke-width="3"/>
-    <path d="M390 461L560 412V480Z" fill="#ffcc7a" opacity=".21"/>
-    <circle cx="392" cy="461" r="55" fill="url(#aura)"/>
-  </svg>
-  <div class="line"><b>23:57</b><span>···········</span> 今夜 <i>→</i> 未知站</div>
-</section>
-<section id="panel">
-  <div id="lobby">
-    <small>一场围坐就能开演的故事</small>
-    <h2>今晚，谁和你上车？</h2>
-    <p>你们四个都拿着同一个座位的票。车窗外，十年前拆掉的站台突然亮了灯。</p>
-    <div class="row"><b>四人同屏 · 约 5 分钟</b><button id="demo">恢复原班人马</button></div>
-    <div id="seats"></div>
-    <div class="actions"><button class="primary" id="start">检票上车　→</button><button class="ghost" id="invite">带上我的 Agent</button></div>
-    <p class="muted">一个人也能代演四角。点座位可换角或带入自己的故事线索。现场由本地规则推进，页面不会连接你的 Agent。</p>
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="nav-link" href="../../index.html">← 作品集</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <strong class="brand">浮生新戏 <small>AI 派对导演引擎</small></strong>
   </div>
-  <div id="play" hidden aria-live="polite"></div>
-  <div class="row bottom"><a href="../../detail/fusheng/index.html">项目复盘 ↗</a><button id="erase">退出并清空</button></div>
-</section>
+  <nav class="topbar-nav" aria-label="页面导航">
+    <a class="nav-link" href="../../detail/fusheng/index.html">项目复盘</a>
+    <a class="nav-link" href="./concept.html">产品构想</a>
+    <button type="button" class="nav-pill" id="openSettings" title="可选：配置个人 API Key 启用在线模型编排">
+      <span class="dot" id="byokDot"></span>导演模式
+    </button>
+    <button type="button" class="nav-pill" id="themeBtn" aria-label="切换明暗主题">剧场暗色</button>
+  </nav>
+</header>
+
+<div class="pipeline-strip" aria-label="产品能力闭环">
+  <span><b>01</b> 个人 Agent 叙事卡授权</span>
+  <i>→</i>
+  <span><b>02</b> 中控导演个性选剧与动态编排</span>
+  <i>→</i>
+  <span><b>03</b> 隐私护栏与共同记忆胶囊</span>
+</div>
+
+<main class="studio">
+  <section class="stage-col" aria-label="中控导演舞台">
+    <div class="stage-head">
+      <div class="stage-meta">
+        <span class="stage-vol" id="stageVol">VOL. 01</span>
+        <span class="stage-genre" id="stageGenre">悬疑怀旧</span>
+      </div>
+      <div class="stage-tabs" role="tablist" aria-label="舞台视图切换">
+        <button type="button" role="tab" id="tabScene" aria-selected="true" class="active">舞台画面</button>
+        <button type="button" role="tab" id="tabWeb" aria-selected="false">关系张力图</button>
+      </div>
+    </div>
+
+    <div class="stage-canvas">
+      <div class="stage-art" id="stageArt"></div>
+      <div class="stage-web" id="stageWeb" hidden></div>
+      <div class="stage-overlay" id="stageOverlay">
+        <span class="stage-kicker" id="stageKicker">中控推荐剧本 · 准备检票</span>
+        <h1 id="stageTitle">不存在的夜车</h1>
+        <p id="stageTagline">你们拿着同一张座位的票，车窗外亮起了十年前拆掉的站台。</p>
+      </div>
+    </div>
+
+    <div class="stage-timeline" id="stageTimeline" aria-label="演出进度时间轴"></div>
+
+    <div class="stage-foot">
+      <span id="stageBadge">23:57 · 今夜 → 未知站</span>
+      <span class="guard-pill">最小授权 · 仅读 5 项创作线索</span>
+    </div>
+  </section>
+
+  <section class="panel-col" id="panel">
+    <!-- LOBBY WORKBENCH -->
+    <div id="lobby">
+      <div class="section-bar">
+        <div>
+          <small class="eyebrow">01 · 四席个人 AGENT 叙事卡</small>
+          <h2>今晚，谁带着故事入座？</h2>
+        </div>
+        <div class="preset-bar" role="group" aria-label="一键切换随机好友阵容">
+          <span class="preset-label">随机好友阵容：</span>
+          <div id="presetBtns" class="preset-btns"></div>
+        </div>
+      </div>
+
+      <div id="seats" class="seat-grid"></div>
+
+      <div class="seat-actions">
+        <button type="button" class="ghost" id="invite">带上我的 Agent / 编辑入场卡</button>
+        <button type="button" class="quiet-btn" id="randomCast">换一组随机组合</button>
+      </div>
+
+      <section class="director-box" aria-label="中控导演推荐与编排">
+        <div class="director-head">
+          <div>
+            <small class="eyebrow">02 · 中控导演动态选剧与编排</small>
+            <h3 id="chemistryTitle">群像化学反应分析</h3>
+          </div>
+          <span class="engine-badge" id="engineBadge">本地导演引擎</span>
+        </div>
+        <p class="director-rationale" id="directorRationale"></p>
+
+        <div class="world-picker" id="worldPicker" role="radiogroup" aria-label="选择或切换世界观模板"></div>
+
+        <div class="draft-banner" id="draftBanner">
+          <span id="draftNote"></span>
+          <button type="button" class="recast-btn" id="recastBtn">按当前阵容重新编排剧本</button>
+        </div>
+      </section>
+
+      <div class="launch-bar">
+        <button type="button" class="primary" id="start">开始今夜演出　→</button>
+      </div>
+      <p class="muted foot-hint">
+        支持四人同屏或单人代演。点击任意座位可走「页内 3 步 Agent 向导」或粘贴外部 Agent JSON；预设世界观仅为模板骨架，角色、线索与转折均随当前 4 张卡实时重写。
+      </p>
+    </div>
+
+    <!-- LIVE PLAY STAGE -->
+    <div id="play" hidden aria-live="polite"></div>
+
+    <div class="panel-bottom">
+      <a href="../../detail/fusheng/index.html">项目复盘 ↗</a>
+      <button type="button" class="quiet-btn" id="erase">退出并清空本局</button>
+    </div>
+  </section>
 </main>
+
+<!-- PERSONAL AGENT ONBOARDING MODAL -->
 <dialog id="edit" aria-labelledby="editTitle">
-  <div class="row"><h2 id="editTitle">领取车票</h2><button id="close" aria-label="关闭">✕</button></div>
-  <details id="assist"><summary>请我的个人 Agent 写一张入场卡</summary>
-  <p>把下方提示词发给你自己的 Agent。它只需要问你几个问题。检查回复后，把 JSON 粘回来。</p>
-  <textarea readonly id="prompt" rows="4" aria-label="给个人 Agent 的提示词"></textarea>
-  <button id="copy" class="ghost">复制提示词</button>
-  <textarea id="import" rows="3" maxlength="1000" placeholder="粘贴 Agent 返回的 JSON" aria-label="角色卡 JSON"></textarea>
-  <button id="apply" class="ghost">读入下方，等我确认</button></details>
-  <span id="alert" role="status"></span>
-  <label>化名<input id="alias" maxlength="10" autocomplete="off"></label>
-  <div class="fields"><label>今晚想扮演的气质<select id="trait"><option>掌舵</option><option>观察</option><option>即兴</option><option>守护</option></select></label>
-  <label>随身信物<select id="object"><option>怀表</option><option>磁带</option><option>车票</option><option>提灯</option></select></label></div>
-  <label>一句虚构台词，可以留空<input id="voice" maxlength="48" placeholder="例如，下一站请叫醒我。" autocomplete="off"></label>
-  <label>表演边界<select id="limit"><option>可以提问</option><option>不向我提问</option><option>只做旁白</option></select></label>
-  <p id="match"></p>
-  <p class="muted">入场卡会在同一屏幕展示。请本人确认，仅用化名和虚构线索，不填隐私。随时可以跳过或清空。</p>
-  <button class="primary" id="approve">确认本局可用</button>
+  <div class="modal-head">
+    <div>
+      <small class="eyebrow">PERSONAL AGENT · 叙事卡授权</small>
+      <h2 id="editTitle">编辑入场卡</h2>
+    </div>
+    <button type="button" class="icon-close" id="closeEdit" aria-label="关闭">✕</button>
+  </div>
+
+  <div class="seat-switcher" id="seatSwitcher" role="group" aria-label="选择要编辑的座位"></div>
+
+  <div class="mode-tabs" role="tablist" aria-label="入场卡生成方式">
+    <button type="button" role="tab" id="tabWizard" aria-selected="true" class="active">页内 3 步 Agent 向导</button>
+    <button type="button" role="tab" id="tabExternal" aria-selected="false">外部 Agent JSON 导入</button>
+    <button type="button" role="tab" id="tabDirect" aria-selected="false">直接手填五项</button>
+  </div>
+
+  <!-- TAB 1: 3-STEP WIZARD -->
+  <div id="paneWizard" class="tab-pane">
+    <div class="wizard-steps" id="wizardSteps">
+      <span class="w-step active" data-step="1">1 气场与化名</span>
+      <span class="w-step" data-step="2">2 信物与台词</span>
+      <span class="w-step" data-step="3">3 边界与审查</span>
+    </div>
+
+    <div class="wiz-body" id="wizStep1">
+      <p class="wiz-q">个人 Agent 提问 1/3：今晚聚会里，你更想扮演哪种气场？给自己起一个虚构化名。</p>
+      <label>虚构化名（限 10 字，勿填真名）<input id="wAlias" maxlength="10" autocomplete="off" placeholder="例如：河灯、林晚、阿川"></label>
+      <div class="chip-label">选择今夜气场</div>
+      <div class="chip-grid" id="wTraitGrid"></div>
+    </div>
+
+    <div class="wiz-body" id="wizStep2" hidden>
+      <p class="wiz-q">个人 Agent 提问 2/3：选一件随身信物，再挑一句符合你说话习惯的虚构开场词。</p>
+      <div class="chip-label">随身信物（会直接写入你的剧情线索）</div>
+      <div class="chip-grid" id="wObjGrid"></div>
+      <label>一句虚构台词（可点下方灵感或自写，限 48 字）<input id="wVoice" maxlength="48" autocomplete="off" placeholder="例如：下一站请叫醒我。"></label>
+      <div class="voice-chips" id="wVoiceChips"></div>
+    </div>
+
+    <div class="wiz-body" id="wizStep3" hidden>
+      <p class="wiz-q">个人 Agent 提问 3/3：设定你的舒适边界，确认以下生成的 5 项叙事卡。</p>
+      <div class="chip-label">表演与隐私边界</div>
+      <div class="chip-grid" id="wLimitGrid"></div>
+      <div class="guard-box">
+        <div class="guard-title">✓ 隐私护栏审查通过</div>
+        <p>仅导出 5 项经本人确认的创作线索，不含聊天记录、真实身份或过往隐私。</p>
+        <pre class="json-preview" id="wJsonPreview"></pre>
+      </div>
+    </div>
+
+    <div class="wiz-nav">
+      <button type="button" class="quiet-btn" id="wizPrev" hidden>← 上一步</button>
+      <button type="button" class="ghost" id="wizNext">下一步 →</button>
+      <button type="button" class="primary" id="wizFinish" hidden>写入当前座位并重排剧本</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: EXTERNAL AGENT JSON IMPORT -->
+  <div id="paneExternal" class="tab-pane" hidden>
+    <p class="wiz-q">把下方提示词发给你的个人 Agent（豆包 / ChatGPT / Claude 等），它会通过提问为你生成一张 5 项 JSON 入场卡。</p>
+    <textarea readonly id="prompt" rows="4" aria-label="给个人 Agent 的提示词"></textarea>
+    <div class="inline-actions">
+      <button type="button" id="copyPrompt" class="ghost">复制通用提示词</button>
+      <button type="button" id="fillDemoJson" class="quiet-btn">填入一段示例返回（含多余字段测试）</button>
+    </div>
+    <textarea id="importJson" rows="4" maxlength="2000" placeholder="粘贴 Agent 返回的 JSON（支持带 Markdown 代码块或前后说明文字，多余隐私字段会被自动拦截）" aria-label="角色卡 JSON"></textarea>
+    <button type="button" id="applyJson" class="ghost full">解析并执行隐私护栏审查</button>
+    <div id="auditReport" class="audit-report" hidden></div>
+  </div>
+
+  <!-- TAB 3: DIRECT EDIT -->
+  <div id="paneDirect" class="tab-pane" hidden>
+    <label>化名<input id="alias" maxlength="10" autocomplete="off"></label>
+    <div class="fields">
+      <label>今晚想扮演的气质
+        <select id="trait"></select>
+      </label>
+      <label>随身信物
+        <select id="object"></select>
+      </label>
+    </div>
+    <label>一句虚构台词（可留空）<input id="voice" maxlength="48" placeholder="例如：下一站请叫醒我。" autocomplete="off"></label>
+    <label>表演边界
+      <select id="limit"></select>
+    </label>
+    <p id="match" class="match-tip"></p>
+    <button type="button" class="primary full" id="approve">确认本局可用并更新推荐</button>
+  </div>
+
+  <p id="alert" class="alert-line" role="status"></p>
 </dialog>
+
+<!-- OPTIONAL BYOK LLM DIRECTOR SETTINGS MODAL -->
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="modal-head">
+    <div>
+      <small class="eyebrow">OPTIONAL · BYOK LLM DIRECTOR</small>
+      <h2 id="settingsTitle">在线导演模型设置（可选）</h2>
+    </div>
+    <button type="button" class="icon-close" id="closeSettings" aria-label="关闭">✕</button>
+  </div>
+  <p class="muted">
+    默认使用完全离线的「本地导演引擎」，零网络请求即可动态推荐与重写剧本。若你希望由真实大模型实时改写本局线索与转折，可在此填入兼容 OpenAI Chat Completions 接口的个人 Key（仅暂存在当前页面内存，刷新即清，不会上传任何服务端）。
+  </p>
+  <label class="toggle-row">
+    <input type="checkbox" id="byokEnabled">
+    <span>点击「重新编排剧本」时调用在线大模型（失败自动回退本地引擎）</span>
+  </label>
+  <label>API Endpoint<input id="byokEndpoint" placeholder="https://api.openai.com/v1/chat/completions" autocomplete="off"></label>
+  <div class="fields">
+    <label>Model<input id="byokModel" placeholder="gpt-4o-mini" autocomplete="off"></label>
+    <label>API Key（仅内存暂存）<input id="byokKey" type="password" placeholder="sk-..." autocomplete="off"></label>
+  </div>
+  <p id="settingsStatus" class="alert-line" role="status"></p>
+  <div class="inline-actions">
+    <button type="button" class="primary" id="saveSettings">保存设置</button>
+    <button type="button" class="quiet-btn" id="clearSettings">清空 Key 并切回本地引擎</button>
+  </div>
+</dialog>
+
+<script src="worlds.js"></script>
+<script src="director.js"></script>
 <script src="night.js"></script>
-</body></html>
+</body>
+</html>
