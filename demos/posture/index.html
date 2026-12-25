@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f8fa8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';" />
+  <title>不要久坐 · macOS 体验模拟器</title>
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <script src="theme-init.js?v=20261225"></script>
+  <link rel="stylesheet" href="posture.css?v=20261225b" />
+</head>
+<body>
+  <!-- Unified Portfolio Top Bar -->
+  <header class="portfolio-topbar">
+    <div class="topbar-left">
+      <a class="topbar-link" href="../../index.html">← 作品集</a>
+      <span class="topbar-sep" aria-hidden="true">/</span>
+      <div class="topbar-brand">
+        <img src="app-icon.png" alt="不要久坐应用图标" width="24" height="24" class="topbar-icon" />
+        <strong>不要久坐</strong>
+        <span class="topbar-sub">macOS 体验模拟器</span>
+      </div>
+    </div>
+    <nav class="topbar-right" aria-label="页面导航">
+      <a class="topbar-link" href="../../detail/posture/index.html">项目复盘 ↗</a>
+      <a class="topbar-link" href="https://github.com/sxComLee/posture-break-reminder" target="_blank" rel="noreferrer">GitHub 源码 ↗</a>
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="切换浅色或深色外观">
+        <span class="theme-dot" aria-hidden="true"></span>
+        <span id="themeToggleLabel">深色外观</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Authentic macOS Desktop Environment -->
+  <main class="macos-desktop" id="macosDesktop">
+    <!-- macOS System Menu Bar -->
+    <div class="macos-menubar" role="region" aria-label="macOS 顶部菜单栏模拟">
+      <div class="menubar-left">
+        <span class="apple-mark" aria-hidden="true"></span>
+        <strong class="menubar-app">不要久坐</strong>
+        <span class="menubar-item">文件</span>
+        <span class="menubar-item">编辑</span>
+        <span class="menubar-item">观察</span>
+        <span class="menubar-item">窗口</span>
+      </div>
+      <div class="menubar-right">
+        <span class="cam-led-pill" id="menubarCamLed" title="AVCaptureSession 硬件摄像头状态">
+          <i class="led-dot" aria-hidden="true"></i>
+          <span id="menubarCamText">摄像头休眠</span>
+        </span>
+        <div class="status-menu-wrap">
+          <button type="button" class="status-item-btn" id="statusItemBtn" aria-expanded="false" aria-controls="statusMenuDropdown">
+            <span class="status-item-dot" id="statusItemDot" aria-hidden="true"></span>
+            <span id="statusItemTitle">Posture</span>
+          </button>
+          <div class="macos-dropdown" id="statusMenuDropdown" hidden role="menu" aria-label="菜单栏 Posture 菜单">
+            <div class="dropdown-info" id="menuStateLine">状态：观察中</div>
+            <div class="dropdown-info muted" id="menuEndLine">观察结束：--:--:--</div>
+            <div class="dropdown-info muted" id="menuPhotoLine">下次拍照：--:--:--</div>
+            <hr class="dropdown-sep" />
+            <button type="button" class="dropdown-action" id="menuCheckNow" role="menuitem">立即检查姿态 <kbd>⌘C</kbd></button>
+            <button type="button" class="dropdown-action" id="menuToggleMonitor" role="menuitem"><span id="menuToggleText">暂停提醒</span> <kbd>⌘P</kbd></button>
+            <button type="button" class="dropdown-action" id="menuPauseHour" role="menuitem">暂停 1 小时</button>
+            <button type="button" class="dropdown-action" id="menuMarkActive" role="menuitem">标记为已活动 <kbd>⌘D</kbd></button>
+          </div>
+        </div>
+        <span class="menubar-clock" id="menubarClock">--:--</span>
+      </div>
+    </div>
+
+    <!-- Main macOS Application Window -->
+    <div class="desktop-stage">
+      <section class="macos-window" aria-label="不要久坐主窗口">
+        <!-- Window Titlebar -->
+        <header class="window-titlebar">
+          <div class="traffic-lights" aria-hidden="true">
+            <span class="tl tl-red"></span>
+            <span class="tl tl-yellow"></span>
+            <span class="tl tl-green"></span>
+          </div>
+          <div class="window-title-center">
+            <img src="app-icon.png" alt="" width="20" height="20" class="window-mini-icon" />
+            <span>不要久坐 — 姿态与久坐提醒</span>
+          </div>
+          <div class="window-status-badge" id="windowStatusBadge" data-state="observing">
+            <span class="badge-pulse" aria-hidden="true"></span>
+            <span id="windowStatusBadgeText">观察中</span>
+          </div>
+        </header>
+
+        <div class="window-body">
+          <!-- App Hero Header + Live Status Overview -->
+          <section class="app-hero-card">
+            <div class="hero-identity">
+              <img src="app-icon.png" alt="不要久坐 App Icon" width="60" height="60" class="hero-app-icon" />
+              <div>
+                <div class="hero-title-row">
+                  <h1>姿态与久坐提醒</h1>
+                  <span class="pill-tag">Swift · Apple Vision · 100% 本地离线</span>
+                </div>
+                <p class="hero-sub">本地短时摄像头识别；采样拍完即关，不常开摄像头；提醒记录和截图只保存在这台电脑。</p>
+              </div>
+            </div>
+
+            <!-- 4 Live Status Telemetry Cells -->
+            <div class="status-grid" aria-live="polite">
+              <div class="status-cell">
+                <span class="cell-label">当前状态</span>
+                <strong class="cell-value" id="statusPrimaryText">观察中 · 分散采集至少 10 张</strong>
+                <span class="cell-sub" id="statusDetailSub">窗口模式：随机 25–45 分钟</span>
+              </div>
+              <div class="status-cell">
+                <span class="cell-label" id="windowEndLabel">观察结束时间</span>
+                <strong class="cell-value mono" id="windowEndValue">--:--:--</strong>
+                <span class="cell-sub" id="windowEndSub">剩余约 34 分 18 秒</span>
+              </div>
+              <div class="status-cell">
+                <span class="cell-label">下次拍照倒计时</span>
+                <strong class="cell-value mono" id="nextSampleCountdown">03:45</strong>
+                <span class="cell-sub" id="nextSampleAtSub">下次采样：--:--:--</span>
+              </div>
+              <div class="status-cell">
+                <span class="cell-label">连续久坐计时</span>
+                <strong class="cell-value mono" id="sedentaryTimerValue">22 分钟</strong>
+                <span class="cell-sub" id="sedentaryStatusSub">阈值 35 分钟 · 未超时</span>
+              </div>
+            </div>
+
+            <!-- Primary Window Action Controls -->
+            <div class="primary-actions">
+              <button type="button" class="btn-mac btn-accent" id="fastForwardBtn">
+                <span aria-hidden="true">⏩</span> 模拟快进一轮采样
+              </button>
+              <button type="button" class="btn-mac btn-coral" id="triggerNowBtn">
+                <span aria-hidden="true">🔔</span> 立即触发提醒
+              </button>
+              <button type="button" class="btn-mac" id="singleSampleBtn">
+                <span aria-hidden="true">📷</span> 立即单次拍照
+              </button>
+              <span class="action-divider" aria-hidden="true"></span>
+              <button type="button" class="btn-mac" id="toggleMonitorBtn">暂停提醒</button>
+              <button type="button" class="btn-mac" id="pauseOneHourBtn">暂停 1 小时</button>
+              <button type="button" class="btn-mac btn-green" id="markActiveBtn">✓ 标记为已活动</button>
+            </div>
+          </section>
+
+          <!-- Interactive Sampling Timeline -->
+          <section class="panel-card timeline-panel" aria-label="间歇摄像头采样时间轴">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">INTERMITTENT CAMERA SAMPLING · 拍完即关</span>
+                <h2>观察窗口离散采样时间轴</h2>
+              </div>
+              <div class="storage-flow-pill" id="storageFlowPill">
+                写入 <code>images/.in-progress/</code>
+              </div>
+            </div>
+
+            <div class="timeline-rule-banner">
+              <span>摄像头仅在采样点短暂开启，拍完即关</span>
+              <i>·</i>
+              <span>亮度 &lt; 0.015 跳过纯黑预热帧（不计采样、不当离席）</span>
+              <i>·</i>
+              <span>窗口结束自动归档至 <code>images/yyyy-MM-dd_HH-mm-ss/</code></span>
+            </div>
+
+            <div class="timeline-track-wrap">
+              <div class="timeline-track-bar">
+                <div class="timeline-progress" id="timelineProgress"></div>
+              </div>
+              <div class="timeline-nodes" id="timelineNodes" role="list" aria-label="离散采样点列表"></div>
+            </div>
+
+            <div class="timeline-footer">
+              <div class="timeline-legend">
+                <span><i class="dot-legend dot-done"></i> 已采样（有效帧）</span>
+                <span><i class="dot-legend dot-warmup"></i> 跳过预热黑帧</span>
+                <span><i class="dot-legend dot-away"></i> 离席空帧</span>
+                <span><i class="dot-legend dot-pending"></i> 待采样（摄像头关闭）</span>
+              </div>
+              <div class="timeline-counter mono" id="timelineCounter">已采样 0 / 10 张 · 间隔约 226 秒</div>
+            </div>
+          </section>
+
+          <!-- Apple Vision 2D Posture Heuristic Stage -->
+          <section class="panel-card vision-panel" aria-label="Apple Vision 2D 姿态启发式识别舞台">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow">APPLE VISION · VNDetectHumanBodyPoseRequest (2D)</span>
+                <h2>本机姿态启发式识别实验室</h2>
+              </div>
+              <span class="disclaimer-pill">提醒级启发式识别，非医学测量</span>
+            </div>
+
+            <!-- 6 Interactive Posture State Buttons -->
+            <div class="state-switcher" id="stateSwitcher" role="tablist" aria-label="切换 6 种姿态识别状态"></div>
+
+            <div class="vision-grid">
+              <!-- SVG Camera Viewfinder + Apple Vision Skeleton Overlay -->
+              <div class="viewfinder-wrap">
+                <div class="viewfinder-hud-top">
+                  <span class="vf-cam-badge" id="vfCamBadge">
+                    <i class="vf-led" aria-hidden="true"></i>
+                    <span id="vfCamText">AVCaptureSession 待机 · 预览当前姿态样本</span>
+                  </span>
+                  <span class="vf-meta mono" id="vfFrameMeta">Luma 0.42 · .upMirrored</span>
+                </div>
+
+                <div class="viewfinder-stage" id="viewfinderStage">
+                  <svg id="visionSvg" class="vision-svg" viewBox="0 0 560 350" role="img" aria-label="Apple Vision 2D 关键点骨架视图"></svg>
+                  <div class="shutter-flash" id="shutterFlash" aria-hidden="true"></div>
+                  <div class="warmup-overlay" id="warmupOverlay" hidden>
+                    <span>跳过纯黑预热帧 · Luma 0.008 &lt; 0.015</span>
+                    <small>不计入采样、不保存、不当作离席</small>
+                  </div>
+                </div>
+
+                <div class="viewfinder-hud-bottom">
+                  <span id="vfActiveIssuesText">识别结论：姿态良好（到达窗口结束仍提醒起身活动）</span>
+                  <button type="button" class="btn-mini-return" id="simulateReturnBtn" hidden>模拟回到座位 ↩</button>
+                </div>
+              </div>
+
+              <!-- Live Heuristic Telemetry Readout -->
+              <div class="telemetry-panel">
+                <div class="telemetry-head">
+                  <h3 id="telemetryStateTitle">正常坐姿</h3>
+                  <span class="severity-chip" id="telemetrySeverityChip" data-severity="good">姿态良好</span>
+                </div>
+                <p class="telemetry-summary" id="telemetrySummary"></p>
+                <div class="heuristic-formula-box" id="heuristicFormulaBox"></div>
+
+                <div class="metric-bars">
+                  <div class="metric-row">
+                    <div class="metric-top">
+                      <span>低头评分 <code>lowHeadScore</code></span>
+                      <strong class="mono" id="valLowHead">0.00 <small>/ 阈值 0.58</small></strong>
+                    </div>
+                    <div class="bar-track">
+                      <div class="bar-fill" id="barLowHead"></div>
+                      <span class="bar-threshold" id="thLowHead" title="触发阈值 0.58"></span>
+                    </div>
+                  </div>
+
+                  <div class="metric-row">
+                    <div class="metric-top">
+                      <span>含胸/驼背 <code>hunchScore</code></span>
+                      <strong class="mono" id="valHunch">0.00 <small>/ 阈值 0.58</small></strong>
+                    </div>
+                    <div class="bar-track">
+                      <div class="bar-fill" id="barHunch"></div>
+                      <span class="bar-threshold" id="thHunch" title="触发阈值 0.58"></span>
+                    </div>
+                  </div>
+
+                  <div class="metric-row">
+                    <div class="metric-top">
+                      <span>左右歪斜 <code>leanScore</code></span>
+                      <strong class="mono" id="valLean">0.00 <small>/ 阈值 0.55</small></strong>
+                    </div>
+                    <div class="bar-track">
+                      <div class="bar-fill" id="barLean"></div>
+                      <span class="bar-threshold" id="thLean" title="触发阈值 0.55"></span>
+                    </div>
+                  </div>
+
+                  <div class="metric-row">
+                    <div class="metric-top">
+                      <span>姿态变化 <code>motionScore</code></span>
+                      <strong class="mono" id="valMotion">6.8% <small>/ 低于 3.5% 判僵坐</small></strong>
+                    </div>
+                    <div class="bar-track">
+                      <div class="bar-fill" id="barMotion"></div>
+                      <span class="bar-threshold th-motion" title="僵坐阈值 3.5%"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="telemetry-kpi-grid">
+                  <div class="kpi-mini">
+                    <span>Vision 置信度</span>
+                    <strong class="mono" id="kpiConfidence">93%</strong>
+                  </div>
+                  <div class="kpi-mini">
+                    <span>在位样本</span>
+                    <strong class="mono" id="kpiInSeat">10 / 10</strong>
+                  </div>
+                  <div class="kpi-mini">
+                    <span>核心关键点</span>
+                    <strong class="mono" id="kpiJoints">4 / 4</strong>
+                  </div>
+                  <div class="kpi-mini">
+                    <span>久坐时长</span>
+                    <strong class="mono" id="kpiSedentary">22m / 35m</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Settings + Speech Template Grid -->
+          <div class="bento-two-col">
+            <!-- Left: Observation & Reminder Channel Settings -->
+            <section class="panel-card settings-panel" aria-label="观察窗口与提醒方式设置">
+              <div class="section-head compact">
+                <div>
+                  <span class="eyebrow">OBSERVATION &amp; CHANNELS · 对应主窗口设置</span>
+                  <h2>观察采样与提醒渠道</h2>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="group-label">观察采样时间模式</label>
+                <div class="segmented" role="radiogroup" aria-label="观察采样时间模式">
+                  <button type="button" class="seg-btn active" data-obs-mode="random" aria-pressed="true">随机时间 (25–45m)</button>
+                  <button type="button" class="seg-btn" data-obs-mode="fixed" aria-pressed="false">指定时间</button>
+                </div>
+
+                <div class="obs-inputs-row" id="obsRandomRow">
+                  <label class="inline-field">
+                    <span>最短</span>
+                    <input type="number" id="minMinutesInput" min="1" max="1440" value="25" />
+                    <span>分</span>
+                  </label>
+                  <span class="range-to">到</span>
+                  <label class="inline-field">
+                    <span>最长</span>
+                    <input type="number" id="maxMinutesInput" min="1" max="1440" value="45" />
+                    <span>分</span>
+                  </label>
+                </div>
+
+                <div class="obs-inputs-row" id="obsFixedRow" hidden>
+                  <label class="inline-field">
+                    <span>固定窗口</span>
+                    <input type="number" id="fixedMinutesInput" min="1" max="1440" value="30" />
+                    <span>分钟</span>
+                  </label>
+                </div>
+
+                <div class="obs-inputs-row">
+                  <label class="inline-field">
+                    <span>最少采样张数</span>
+                    <input type="number" id="minPhotosInput" min="1" max="240" value="10" />
+                    <span>张（默认 10）</span>
+                  </label>
+                  <button type="button" class="btn-mac btn-sm" id="saveObsBtn">保存观察设置</button>
+                </div>
+                <p class="field-hint">保存后会立即取消旧观察并按新设置重新开始，窗口内平均分散拍够最少张数。</p>
+              </div>
+
+              <div class="form-group">
+                <label class="group-label">触发方式</label>
+                <div class="segmented" role="radiogroup" aria-label="触发方式">
+                  <button type="button" class="seg-btn active" data-trigger-mode="personVisible" aria-pressed="true">仅观察到人像时触发</button>
+                  <button type="button" class="seg-btn" data-trigger-mode="timeElapsed" aria-pressed="false">按时间触发</button>
+                </div>
+                <p class="field-hint" id="triggerModeHint">默认模式：观察窗口内连续 2 次未检测到人像即取消本轮提醒，进入每 60 秒回席探测。</p>
+              </div>
+
+              <div class="form-group">
+                <label class="group-label">提醒渠道（强提醒）</label>
+                <div class="segmented" role="radiogroup" aria-label="提醒渠道">
+                  <button type="button" class="seg-btn active" data-delivery-mode="speechAndPopup" aria-pressed="true">语音 + 弹窗</button>
+                  <button type="button" class="seg-btn" data-delivery-mode="speechOnly" aria-pressed="false">仅语音</button>
+                  <button type="button" class="seg-btn" data-delivery-mode="popupOnly" aria-pressed="false">仅弹窗</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="group-label">历史图片滚动保留天数</label>
+                <div class="retention-row">
+                  <div class="chip-group" id="retentionChips" role="group" aria-label="常用保留天数"></div>
+                  <div class="custom-retention">
+                    <input type="number" id="retentionDaysInput" min="1" max="3650" value="7" aria-label="自定义保留天数" />
+                    <span>天</span>
+                    <button type="button" class="btn-mac btn-sm" id="saveRetentionBtn">保存</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Right: Template Variable Speech Synthesis -->
+            <section class="panel-card speech-panel" aria-label="提醒文案模板与本地语音合成">
+              <div class="section-head compact">
+                <div>
+                  <span class="eyebrow">AVSpeechSynthesizer · 变量模板与声音模式</span>
+                  <h2>提醒文案模板与中文语音试听</h2>
+                </div>
+                <span class="speaking-indicator" id="speakingIndicator" hidden>
+                  <i class="wave-bar"></i><i class="wave-bar"></i><i class="wave-bar"></i> 正在朗读
+                </span>
+              </div>
+
+              <div class="form-group">
+                <label class="group-label">声音模式</label>
+                <div class="sound-mode-bar">
+                  <div class="segmented" role="radiogroup" aria-label="声音模式">
+                    <button type="button" class="seg-btn active" data-sound-mode="speech" aria-pressed="true">朗读文案</button>
+                    <button type="button" class="seg-btn" data-sound-mode="audio" aria-pressed="false">自定义音频</button>
+                  </div>
+                  <div class="audio-picker-wrap">
+                    <button type="button" class="btn-mac btn-sm" id="chooseSampleAudioBtn">选择示例音频</button>
+                    <label class="btn-mac btn-sm file-btn">
+                      本地音频
+                      <input type="file" id="localAudioInput" accept="audio/*" hidden />
+                    </label>
+                  </div>
+                </div>
+                <div class="audio-status-line" id="audioStatusLine">
+                  <span>当前声音：实时替换变量后交给本机 TTS 朗读</span>
+                </div>
+                <div class="auto-reset-notice" id="autoResetNotice">
+                  规则：修改或恢复提醒文案时，会自动清除已选自定义音频并切回「朗读文案」（与 README 一致）。
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="var-bar-head">
+                  <label class="group-label" for="promptTemplateInput">文案模板（点击变量插入）</label>
+                  <div class="template-mini-actions">
+                    <button type="button" class="link-btn" id="undoPromptBtn" disabled>撤销修改</button>
+                    <button type="button" class="link-btn" id="resetPromptBtn">恢复默认文案</button>
+                  </div>
+                </div>
+                <div class="var-chips" id="varChips"></div>
+                <textarea id="promptTemplateInput" class="prompt-textarea" rows="5" spellcheck="false"></textarea>
+                <div class="template-footer-actions">
+                  <button type="button" class="btn-mac btn-accent btn-sm" id="speakPreviewBtn">🔊 语音试听（中文 TTS）</button>
+                  <button type="button" class="btn-mac btn-sm" id="stopSpeakBtn" hidden>⏹ 停止播放</button>
+                  <button type="button" class="btn-mac btn-sm" id="savePromptBtn">保存文案</button>
+                </div>
+              </div>
+
+              <div class="rendered-preview-box">
+                <div class="preview-box-head">
+                  <span>实时渲染结果（已替换 6 项变量）</span>
+                  <span class="mono" id="previewVarMeta">当前姿态：正常坐姿</span>
+                </div>
+                <pre class="rendered-text" id="renderedPromptPreview"></pre>
+              </div>
+            </section>
+          </div>
+
+          <!-- Local History Log & Privacy Boundary Panel -->
+          <section class="panel-card history-panel" aria-label="本地提醒历史与隐私边界">
+            <!-- Privacy Boundary Callout -->
+            <div class="privacy-banner">
+              <div class="privacy-left">
+                <span class="privacy-shield" aria-hidden="true">🛡</span>
+                <div>
+                  <strong>隐私边界声明 · 100% 本机离线闭环</strong>
+                  <p id="privacyBoundaryText">仅本机 Apple Vision · 不上传网络 · 不用云端模型 · 7 天滚动清理</p>
+                </div>
+              </div>
+              <div class="privacy-badges">
+                <span>零网络请求</span>
+                <span>拍完即关摄像头</span>
+                <span>跳过纯黑预热帧</span>
+              </div>
+            </div>
+
+            <div class="history-toolbar">
+              <div>
+                <h2>本地提醒历史 <span class="history-count" id="historyCount">(2)</span></h2>
+                <div class="storage-path-line">
+                  保存目录：<code>~/Library/Application Support/PostureBreakReminder</code>
+                  <span class="path-sub">（<code>records.json</code> + <code>images/yyyy-MM-dd_HH-mm-ss/</code>）</span>
+                </div>
+              </div>
+              <div class="history-actions">
+                <button type="button" class="btn-mac btn-sm" id="toggleDirTreeBtn">查看本地目录结构</button>
+                <button type="button" class="btn-mac btn-sm btn-danger-outline" id="clearHistoryBtn">清空历史</button>
+              </div>
+            </div>
+
+            <div class="dir-tree-drawer" id="dirTreeDrawer" hidden>
+              <pre id="dirTreeContent"></pre>
+            </div>
+
+            <div class="history-list" id="historyList"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <!-- Subtle macOS Toast Notification -->
+    <div class="macos-toast" id="macosToast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Floating macOS Critical Reminder Alert (NSAlert .critical) -->
+    <div class="alert-backdrop" id="alertOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="alertTitle">
+      <div class="macos-alert-card">
+        <div class="alert-icon-wrap">
+          <img src="app-icon.png" alt="不要久坐图标" width="64" height="64" class="alert-app-icon" />
+          <span class="alert-crit-badge" aria-hidden="true">!</span>
+        </div>
+        <h2 class="alert-title" id="alertTitle">该活动一下了</h2>
+        <p class="alert-lead" id="alertLead"></p>
+
+        <div class="alert-copy-block">
+          <div class="alert-copy-head">
+            <span>提醒文案</span>
+            <button type="button" class="alert-replay-btn" id="alertReplayBtn">🔊 重新朗读</button>
+          </div>
+          <pre class="alert-rendered-copy" id="alertRenderedCopy"></pre>
+        </div>
+
+        <div class="alert-meta-box">
+          <div id="alertObservationDetail"></div>
+          <div id="alertTriggerReason"></div>
+          <div class="alert-disclaimer">已保存到提醒历史。提示：这是本地摄像头启发式观察，不替代医生或康复师建议。</div>
+        </div>
+
+        <div class="alert-buttons">
+          <button type="button" class="alert-btn alert-btn-primary" id="alertStartBreakBtn">开始活动</button>
+          <button type="button" class="alert-btn" id="alertSnoozeBtn">5 分钟后提醒</button>
+          <button type="button" class="alert-btn" id="alertPauseHourBtn">暂停 1 小时</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="posture-data.js?v=20261225"></script>
+  <script src="posture.js?v=20261225"></script>
+</body>
+</html>
